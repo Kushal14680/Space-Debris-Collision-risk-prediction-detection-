@@ -1,0 +1,40 @@
+# Python / Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+.git
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Node / Frontend (Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.npm
+frontend/.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Generated
+.DS_Store
+Thumbs.db
+
+# Project Specific Data & Artifacts
+data/
+logs/
+checkpoints/
+saved_model/
+patch_nb_2.py
+
+# Exported ML Models in Backend
+backend/*.pkl
+backend/*.onnx
+backend/feature_schema.json

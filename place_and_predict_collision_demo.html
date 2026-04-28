@@ -1,0 +1,563 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body,html{background:transparent}
+#app{font-family:var(--font-sans);display:flex;flex-direction:column;gap:12px;padding:12px 0;user-select:none}
+#header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#title-block h2{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:0}
+#title-block p{font-size:13px;color:var(--color-text-secondary);margin:2px 0 0}
+#mode-btns{display:flex;gap:6px}
+.mode-btn{font-size:12px;padding:5px 12px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);border-radius:var(--border-radius-md);cursor:pointer;transition:all .15s}
+.mode-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+#arena-row{display:flex;gap:12px;align-items:flex-start}
+#canvas-wrap{flex:1;position:relative;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:#050a14}
+#canvas{display:block;cursor:crosshair}
+#side-panel{width:180px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.panel-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px 12px}
+.card-label{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+#risk-pct{font-size:36px;font-weight:500;line-height:1;transition:color .3s}
+#risk-label{font-size:12px;font-weight:500;margin-top:2px;transition:color .3s}
+#risk-bar-bg{height:6px;background:var(--color-border-tertiary);border-radius:3px;margin-top:8px;overflow:hidden}
+#risk-bar{height:6px;width:0%;border-radius:3px;transition:width .3s,background .3s}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.stat-row:last-child{border-bottom:none}
+.stat-k{color:var(--color-text-secondary)}
+.stat-v{font-weight:500;color:var(--color-text-primary)}
+.stat-v.danger{color:var(--color-text-danger)}
+.stat-v.warn{color:var(--color-text-warning)}
+.stat-v.ok{color:var(--color-text-success)}
+#debris-tray{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.d-chip{width:28px;height:28px;border-radius:6px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:grab;display:flex;align-items:center;justify-content:center;transition:transform .1s,border-color .15s;font-size:10px;color:var(--color-text-secondary);font-weight:500}
+.d-chip:hover{transform:scale(1.1);border-color:var(--color-border-primary)}
+.d-chip:active{cursor:grabbing;transform:scale(.95)}
+.d-chip.used{opacity:.35;cursor:not-allowed;pointer-events:none}
+#bottom-row{display:flex;gap:10px;flex-wrap:wrap}
+.action-btn{flex:1;min-width:100px;padding:8px 14px;font-size:13px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);border-radius:var(--border-radius-md);cursor:pointer;transition:all .15s}
+.action-btn:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.action-btn.primary{border-color:var(--color-border-info);color:var(--color-text-info);background:var(--color-background-info)}
+.action-btn.primary:hover{opacity:.85}
+.action-btn.danger-btn{border-color:var(--color-border-danger);color:var(--color-text-danger);background:var(--color-background-danger)}
+#event-feed{font-size:11px;color:var(--color-text-secondary);max-height:36px;overflow:hidden;transition:all .3s}
+#event-text{line-height:1.5}
+.ev-danger{color:var(--color-text-danger)}
+.ev-ok{color:var(--color-text-success)}
+.ev-warn{color:var(--color-text-warning)}
+#score-bar{display:flex;gap:16px;font-size:12px;align-items:center;flex-wrap:wrap}
+.score-item{display:flex;flex-direction:column;align-items:center;gap:1px}
+.score-val{font-size:18px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.score-lbl{font-size:10px;color:var(--color-text-secondary)}
+#challenge-hint{font-size:12px;color:var(--color-text-secondary);padding:6px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border-left:2px solid var(--color-border-warning)}
+</style>
+
+<h2 class="sr-only">Place and Predict: interactive satellite collision demo where you drag debris onto an orbital map and watch the AI assess collision risk in real time.</h2>
+
+<div id="app">
+
+<div id="header">
+  <div id="title-block">
+    <h2>Place &amp; Predict</h2>
+    <p>Drag debris onto the orbital map — watch the AI react</p>
+  </div>
+  <div id="mode-btns">
+    <button class="mode-btn active" onclick="setMode('free')" id="btn-free">Free Play</button>
+    <button class="mode-btn" onclick="setMode('challenge')" id="btn-challenge">Beat the AI</button>
+  </div>
+</div>
+
+<div id="score-bar" style="display:none">
+  <div class="score-item"><div class="score-val" id="sc-placed">0</div><div class="score-lbl">Debris placed</div></div>
+  <div class="score-item"><div class="score-val" id="sc-detected">0</div><div class="score-lbl">Detected</div></div>
+  <div class="score-item"><div class="score-val" id="sc-dodged">0</div><div class="score-lbl">Dodged</div></div>
+  <div style="flex:1"></div>
+  <div id="challenge-hint">Goal: place debris to trigger collision before the satellite dodges!</div>
+</div>
+
+<div id="arena-row">
+  <div id="canvas-wrap">
+    <canvas id="canvas" width="460" height="380"></canvas>
+  </div>
+
+  <div id="side-panel">
+    <div class="panel-card">
+      <div class="card-label">Collision Risk</div>
+      <div id="risk-pct" style="color:var(--color-text-success)">0%</div>
+      <div id="risk-label" style="color:var(--color-text-success)">Safe</div>
+      <div id="risk-bar-bg"><div id="risk-bar" style="background:var(--color-text-success)"></div></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="card-label">Stats</div>
+      <div class="stat-row"><span class="stat-k">Debris placed</span><span class="stat-v" id="st-debris">0</span></div>
+      <div class="stat-row"><span class="stat-k">Closest (m)</span><span class="stat-v" id="st-closest">—</span></div>
+      <div class="stat-row"><span class="stat-k">Sat velocity</span><span class="stat-v">7.8 km/s</span></div>
+      <div class="stat-row"><span class="stat-k">Anomaly</span><span class="stat-v" id="st-anomaly">Low→Low</span></div>
+      <div class="stat-row"><span class="stat-k">Maneuvers</span><span class="stat-v" id="st-maneuvers">0</span></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="card-label">Debris tray — drag to place</div>
+      <div id="debris-tray">
+        <div class="d-chip" id="chip0" draggable="true" title="Small debris" ondragstart="startDrag(event,0)">S</div>
+        <div class="d-chip" id="chip1" draggable="true" title="Medium debris" ondragstart="startDrag(event,1)">M</div>
+        <div class="d-chip" id="chip2" draggable="true" title="Large debris" ondragstart="startDrag(event,2)">L</div>
+        <div class="d-chip" id="chip3" draggable="true" title="Micro debris" ondragstart="startDrag(event,3)">μ</div>
+        <div class="d-chip" id="chip4" draggable="true" title="Small debris" ondragstart="startDrag(event,4)">S</div>
+        <div class="d-chip" id="chip5" draggable="true" title="Medium debris" ondragstart="startDrag(event,5)">M</div>
+        <div class="d-chip" id="chip6" draggable="true" title="Large debris" ondragstart="startDrag(event,6)">L</div>
+        <div class="d-chip" id="chip7" draggable="true" title="Micro debris" ondragstart="startDrag(event,7)">μ</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="card-label">AI Insight</div>
+      <div id="ai-insight" style="font-size:11px;color:var(--color-text-secondary);line-height:1.5">No debris detected. Orbit nominal.</div>
+    </div>
+  </div>
+</div>
+
+<div id="event-feed"><div id="event-text">System ready — drag debris from the tray onto the orbital map.</div></div>
+
+<div id="bottom-row">
+  <button class="action-btn primary" onclick="execManeuver()">Satellite dodge maneuver</button>
+  <button class="action-btn" onclick="clearDebris()">Clear debris</button>
+  <button class="action-btn" onclick="resetAll()">Reset all</button>
+</div>
+
+</div>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const CX = W/2, CY = H/2;
+
+let mode = 'free';
+let placedDebris = [];
+let satAngle = 0;
+let satTarget = null;
+let satX = 0, satY = 0;
+let orbitA = 160, orbitB = 90;
+let maneuverActive = false;
+let maneuverOrbitA = 160, maneuverOrbitB = 90;
+let maneuverProgress = 0;
+let maneuverCount = 0;
+let riskScore = 0;
+let frame = 0;
+let dragChipIdx = null;
+let collisionFlash = 0;
+let dodgeFlash = 0;
+let scDetected = 0, scDodged = 0;
+let trailPoints = [];
+
+const ORBIT_A = 160, ORBIT_B = 90;
+const SAT_SPEED = 0.012;
+const DEBRIS_SIZES = {S:6, M:10, L:15, μ:4};
+const DEBRIS_LABELS = {0:'S',1:'M',2:'L',3:'μ',4:'S',5:'M',6:'L',7:'μ'};
+const DEBRIS_SIZES_MAP = ['S','M','L','μ','S','M','L','μ'];
+
+function getSatPos(a, oa, ob) {
+  return {
+    x: CX + oa * Math.cos(a),
+    y: CY + ob * Math.sin(a)
+  };
+}
+
+function orbitTilt(a) {
+  return {
+    x: CX + ORBIT_A * Math.cos(a),
+    y: CY + ORBIT_B * Math.sin(a) + 12 * Math.sin(a * 0.5)
+  };
+}
+
+function computeRisk() {
+  if (placedDebris.length === 0) return 0;
+  let maxRisk = 0;
+  for (const d of placedDebris) {
+    const closest = closestApproachDist(d);
+    const sz = DEBRIS_SIZES[d.label] || 6;
+    const dangerZone = 60 + sz * 3;
+    if (closest < dangerZone) {
+      const r = 1 - (closest / dangerZone);
+      const szBoost = sz === 15 ? 1.2 : sz === 10 ? 1.0 : 0.8;
+      maxRisk = Math.max(maxRisk, r * szBoost);
+    }
+  }
+  return Math.min(Math.round(maxRisk * 100), 99);
+}
+
+function closestApproachDist(d) {
+  let minDist = Infinity;
+  for (let a = 0; a < Math.PI * 2; a += 0.04) {
+    const p = orbitTilt(a);
+    const dist = Math.sqrt((p.x - d.x)**2 + (p.y - d.y)**2);
+    if (dist < minDist) minDist = dist;
+  }
+  return minDist;
+}
+
+function updateStats() {
+  riskScore = computeRisk();
+
+  const pctEl = document.getElementById('risk-pct');
+  const lblEl = document.getElementById('risk-label');
+  const barEl = document.getElementById('risk-bar');
+
+  pctEl.textContent = riskScore + '%';
+  barEl.style.width = riskScore + '%';
+
+  if (riskScore >= 65) {
+    const c = 'var(--color-text-danger)';
+    pctEl.style.color = c; lblEl.style.color = c; barEl.style.background = c;
+    lblEl.textContent = 'HIGH RISK';
+    collisionFlash = Math.max(collisionFlash, 2);
+  } else if (riskScore >= 35) {
+    const c = 'var(--color-text-warning)';
+    pctEl.style.color = c; lblEl.style.color = c; barEl.style.background = c;
+    lblEl.textContent = 'MEDIUM RISK';
+  } else {
+    const c = 'var(--color-text-success)';
+    pctEl.style.color = c; lblEl.style.color = c; barEl.style.background = c;
+    lblEl.textContent = riskScore > 0 ? 'LOW RISK' : 'Safe';
+  }
+
+  document.getElementById('st-debris').textContent = placedDebris.length;
+
+  if (placedDebris.length > 0) {
+    let minD = Infinity;
+    for (const d of placedDebris) {
+      const cd = closestApproachDist(d);
+      if (cd < minD) minD = cd;
+    }
+    const meters = Math.round(minD * 6.25);
+    const stEl = document.getElementById('st-closest');
+    stEl.textContent = meters + ' m';
+    stEl.className = 'stat-v ' + (meters < 400 ? 'danger' : meters < 1000 ? 'warn' : 'ok');
+  } else {
+    document.getElementById('st-closest').textContent = '—';
+    document.getElementById('st-closest').className = 'stat-v';
+  }
+
+  const anomaly = riskScore >= 65 ? 'Low→High' : riskScore >= 35 ? 'High→High' : 'Low→Low';
+  const anomEl = document.getElementById('st-anomaly');
+  anomEl.textContent = anomaly;
+  anomEl.className = 'stat-v ' + (riskScore >= 65 ? 'danger' : riskScore >= 35 ? 'warn' : 'ok');
+
+  const insights = [
+    'No debris detected. Orbit nominal.',
+    'Debris in vicinity. Low collision probability. Model class: Low→Low.',
+    'Elevated proximity detected. Mahalanobis distance increasing. Monitoring.',
+    'ANOMALY: Low→High class. High collision probability. Avoidance maneuver recommended.',
+    'CRITICAL: Collision imminent. Executing emergency maneuver sequence.'
+  ];
+  const idx = riskScore >= 80 ? 4 : riskScore >= 65 ? 3 : riskScore >= 35 ? 2 : riskScore > 0 ? 1 : 0;
+  document.getElementById('ai-insight').textContent = insights[idx];
+}
+
+function setEvent(msg, cls) {
+  const el = document.getElementById('event-text');
+  el.className = cls || '';
+  el.textContent = msg;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.fillStyle = '#050a14';
+  ctx.fillRect(0, 0, W, H);
+
+  for (let i = 0; i < 180; i++) {
+    const sx = (Math.sin(i * 127.3) * 0.5 + 0.5) * W;
+    const sy = (Math.sin(i * 311.7) * 0.5 + 0.5) * H;
+    ctx.globalAlpha = 0.2 + Math.sin(frame * 0.02 + i) * 0.1;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(sx, sy, 0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  const earthR = 52;
+  const eg = ctx.createRadialGradient(CX - 10, CY - 10, 8, CX, CY, earthR);
+  eg.addColorStop(0, '#1a4a7a');
+  eg.addColorStop(0.5, '#0d2e56');
+  eg.addColorStop(1, '#061424');
+  ctx.beginPath();
+  ctx.arc(CX, CY, earthR, 0, Math.PI * 2);
+  ctx.fillStyle = eg;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(0,150,220,.35)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(0,150,220,.08)';
+  ctx.lineWidth = 0.5;
+  ctx.beginPath(); ctx.arc(CX, CY, earthR * 0.7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(CX, CY, earthR * 0.45, 0, Math.PI * 2); ctx.stroke();
+
+  const oa = maneuverActive ? maneuverOrbitA : ORBIT_A;
+  const ob = maneuverActive ? maneuverOrbitB : ORBIT_B;
+
+  ctx.beginPath();
+  for (let a = 0; a <= Math.PI * 2; a += 0.04) {
+    const p = {x: CX + ORBIT_A * Math.cos(a), y: CY + ORBIT_B * Math.sin(a) + 12 * Math.sin(a * 0.5)};
+    a === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+  }
+  ctx.strokeStyle = 'rgba(0,180,220,.25)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([5, 5]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  if (maneuverActive) {
+    ctx.beginPath();
+    for (let a = 0; a <= Math.PI * 2; a += 0.04) {
+      const p = {x: CX + maneuverOrbitA * Math.cos(a), y: CY + maneuverOrbitB * Math.sin(a) + 12 * Math.sin(a * 0.5)};
+      a === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = 'rgba(0,220,120,.3)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  if (trailPoints.length > 1) {
+    for (let i = 1; i < trailPoints.length; i++) {
+      const alpha = (i / trailPoints.length) * 0.4;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(trailPoints[i-1].x, trailPoints[i-1].y);
+      ctx.lineTo(trailPoints[i].x, trailPoints[i].y);
+      ctx.strokeStyle = maneuverActive ? '#00e87a' : '#00c8f0';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  for (const d of placedDebris) {
+    const sz = DEBRIS_SIZES[d.label] || 6;
+    const closest = closestApproachDist(d);
+    const danger = closest < 70;
+
+    if (danger) {
+      const gr = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, 40);
+      gr.addColorStop(0, 'rgba(255,60,60,.2)');
+      gr.addColorStop(1, 'rgba(255,60,60,0)');
+      ctx.beginPath(); ctx.arc(d.x, d.y, 40, 0, Math.PI * 2);
+      ctx.fillStyle = gr; ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, sz, 0, Math.PI * 2);
+    ctx.fillStyle = danger ? '#ff4444' : '#f5a623';
+    ctx.fill();
+    ctx.strokeStyle = danger ? 'rgba(255,100,100,.5)' : 'rgba(245,166,35,.4)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold ${sz < 7 ? 7 : 9}px var(--font-sans)`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.label, d.x, d.y);
+  }
+
+  const curP = orbitTilt(satAngle);
+  satX = curP.x; satY = curP.y;
+
+  if (collisionFlash > 0) {
+    ctx.beginPath();
+    ctx.arc(satX, satY, 28 + collisionFlash * 4, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,60,60,${collisionFlash * 0.15})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    collisionFlash = Math.max(0, collisionFlash - 0.04);
+  }
+
+  if (dodgeFlash > 0) {
+    ctx.beginPath();
+    ctx.arc(satX, satY, 24 + dodgeFlash * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(0,232,120,${dodgeFlash * 0.2})`;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    dodgeFlash = Math.max(0, dodgeFlash - 0.05);
+  }
+
+  ctx.save();
+  ctx.translate(satX, satY);
+  ctx.rotate(satAngle + Math.PI / 2);
+
+  ctx.fillStyle = '#00c8f0';
+  ctx.fillRect(-6, -3, 12, 6);
+
+  ctx.fillStyle = '#0d2e56';
+  ctx.strokeStyle = '#00c8f0';
+  ctx.lineWidth = 0.8;
+  ctx.fillRect(-14, -2, 8, 4);
+  ctx.strokeRect(-14, -2, 8, 4);
+  ctx.fillRect(6, -2, 8, 4);
+  ctx.strokeRect(6, -2, 8, 4);
+
+  ctx.fillStyle = 'rgba(0,200,240,.5)';
+  ctx.beginPath();
+  ctx.arc(0, 0, 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const glowPulse = 0.15 + 0.1 * Math.sin(frame * 0.1);
+  ctx.beginPath();
+  ctx.arc(satX, satY, 12, 0, Math.PI * 2);
+  ctx.strokeStyle = `rgba(0,200,240,${glowPulse})`;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  if (riskScore >= 65) {
+    ctx.fillStyle = 'rgba(255,60,60,' + (0.6 + 0.3 * Math.sin(frame * 0.15)) + ')';
+    ctx.font = '11px var(--font-sans)';
+    ctx.textAlign = 'center';
+    ctx.fillText('⚠ COLLISION RISK', CX, 22);
+  }
+
+  frame++;
+
+  satAngle += SAT_SPEED;
+  if (satAngle > Math.PI * 2) satAngle -= Math.PI * 2;
+
+  if (maneuverActive) {
+    maneuverProgress += 0.015;
+    const t = Math.min(maneuverProgress, 1);
+    maneuverOrbitA = ORBIT_A + (22 * t);
+    maneuverOrbitB = ORBIT_B + (14 * t);
+    if (maneuverProgress >= 1) {
+      maneuverActive = false;
+      dodgeFlash = 3;
+      setEvent('Maneuver complete. Satellite on new orbit. Collision avoided.', 'ev-ok');
+    }
+  }
+
+  trailPoints.push({x: satX, y: satY});
+  if (trailPoints.length > 28) trailPoints.shift();
+
+  requestAnimationFrame(draw);
+}
+
+const canvasWrap = document.getElementById('canvas-wrap');
+canvasWrap.addEventListener('dragover', e => { e.preventDefault(); });
+canvasWrap.addEventListener('drop', e => {
+  e.preventDefault();
+  if (dragChipIdx === null) return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = W / rect.width;
+  const scaleY = H / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+
+  const label = DEBRIS_SIZES_MAP[dragChipIdx];
+  placedDebris.push({x, y, label, id: dragChipIdx});
+
+  document.getElementById('chip' + dragChipIdx).classList.add('used');
+  dragChipIdx = null;
+
+  updateStats();
+
+  if (mode === 'challenge') {
+    document.getElementById('sc-placed').textContent = parseInt(document.getElementById('sc-placed').textContent) + 1;
+  }
+
+  if (riskScore >= 65) {
+    setEvent('ALERT: High collision risk detected! Model predicts collision. Execute dodge maneuver?', 'ev-danger');
+    if (mode === 'challenge') {
+      document.getElementById('sc-detected').textContent = parseInt(document.getElementById('sc-detected').textContent) + 1;
+    }
+  } else if (riskScore >= 35) {
+    setEvent('Warning: Debris proximity elevated. Monitoring trajectory.', 'ev-warn');
+  } else {
+    setEvent('Debris placed. Risk assessed: low. Orbit continues nominal.', '');
+  }
+});
+
+canvas.addEventListener('click', e => {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = W / rect.width;
+  const scaleY = H / rect.height;
+  const x = (e.clientX - rect.left) * scaleX;
+  const y = (e.clientY - rect.top) * scaleY;
+  const distFromCenter = Math.sqrt((x - CX)**2 + (y - CY)**2);
+  if (distFromCenter < 55) return;
+
+  placedDebris.push({x, y, label: 'S', id: -1});
+  updateStats();
+
+  if (riskScore >= 65) setEvent('ALERT: High collision risk detected!', 'ev-danger');
+  else if (riskScore >= 35) setEvent('Warning: Elevated proximity detected.', 'ev-warn');
+  else setEvent('Debris placed. Risk: low.', '');
+});
+
+function startDrag(e, idx) {
+  if (document.getElementById('chip' + idx).classList.contains('used')) { e.preventDefault(); return; }
+  dragChipIdx = idx;
+  e.dataTransfer.effectAllowed = 'copy';
+}
+
+function execManeuver() {
+  if (maneuverActive) return;
+  maneuverActive = true;
+  maneuverProgress = 0;
+  maneuverOrbitA = ORBIT_A;
+  maneuverOrbitB = ORBIT_B;
+  maneuverCount++;
+  document.getElementById('st-maneuvers').textContent = maneuverCount;
+  setEvent('Executing collision avoidance maneuver... satellite shifting to higher orbit.', 'ev-warn');
+
+  if (mode === 'challenge') {
+    document.getElementById('sc-dodged').textContent = parseInt(document.getElementById('sc-dodged').textContent) + 1;
+  }
+
+  setTimeout(() => {
+    placedDebris = [];
+    document.querySelectorAll('.d-chip').forEach(c => c.classList.remove('used'));
+    maneuverActive = false;
+    maneuverOrbitA = ORBIT_A;
+    maneuverOrbitB = ORBIT_B;
+    updateStats();
+  }, 3500);
+}
+
+function clearDebris() {
+  placedDebris = [];
+  document.querySelectorAll('.d-chip').forEach(c => c.classList.remove('used'));
+  updateStats();
+  setEvent('Debris cleared. Orbit nominal.', 'ev-ok');
+}
+
+function resetAll() {
+  placedDebris = [];
+  satAngle = 0;
+  maneuverActive = false;
+  maneuverOrbitA = ORBIT_A;
+  maneuverOrbitB = ORBIT_B;
+  maneuverCount = 0;
+  trailPoints = [];
+  riskScore = 0;
+  document.querySelectorAll('.d-chip').forEach(c => c.classList.remove('used'));
+  document.getElementById('st-maneuvers').textContent = '0';
+  document.getElementById('sc-placed').textContent = '0';
+  document.getElementById('sc-detected').textContent = '0';
+  document.getElementById('sc-dodged').textContent = '0';
+  updateStats();
+  setEvent('System reset. Ready for new scenario.', '');
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btn-free').className = 'mode-btn' + (m==='free'?' active':'');
+  document.getElementById('btn-challenge').className = 'mode-btn' + (m==='challenge'?' active':'');
+  document.getElementById('score-bar').style.display = m==='challenge' ? 'flex' : 'none';
+  if (m === 'challenge') setEvent('Beat the AI: place debris to trigger a collision before the satellite dodges!', 'ev-warn');
+  else setEvent('Free play: drag debris anywhere and watch the model react.', '');
+  resetAll();
+}
+
+draw();
+</script>
