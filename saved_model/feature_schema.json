@@ -1,0 +1,1 @@
+{"features": ["risk", "time_to_tca", "max_risk_estimate", "max_risk_scaling", "mahalanobis_distance", "miss_distance", "no_larger_2", "mean_larger_2", "std_larger_2", "c_sigma_n", "c_sigma_t", "c_sigma_r", "c_position_covariance_det", "c_obs_used"], "categorical": ["c_object_type"], "version": "1.1"}

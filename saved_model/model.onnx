@@ -1,0 +1,299 @@
+tf2onnx1.17.0 None:Õä
+×
+right
+JSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Cast/ReadVariableOp:0=Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/MatMul:0;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/MatMul"MatMul
+‘
+=Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/MatMul:0
+MSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd/ReadVariableOp:0>Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd:0<Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd"Add
+¾
+>Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd:0;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Relu:09Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Relu"Relu
+Ô
+right
+ISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/Cast/ReadVariableOp:0<Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_0_1/MatMul:0:Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_0_1/MatMul"MatMul
+Ó
+left
+ISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/Cast/ReadVariableOp:0<Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/MatMul:0:Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/MatMul"MatMul
+Ö
+left
+JSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Cast/ReadVariableOp:0=Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/MatMul:0;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/MatMul"MatMul
+‘
+=Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/MatMul:0
+MSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd/ReadVariableOp:0>Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/BiasAdd:0<Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/BiasAdd"Add
+¾
+>Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/BiasAdd:0;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/Relu:09Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/Relu"Relu
+
+;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Relu:0
+ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul:0CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/mul_1:0ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/mul_1"Mul
+•
+CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/mul_1:0
+ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/sub:0CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/add_1:0ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/add_1"Add
+ú
+<Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_0_1/MatMul:0
+CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_0_1/batchnorm/add_1:08Siamese_ResidualMLP_1/shared_encoder_3/enc_add_0_1/Add:06Siamese_ResidualMLP_1/shared_encoder_3/enc_add_0_1/Add"Add
+‡
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_add_0_1/Add:0
+ISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/Cast/ReadVariableOp:0<Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_1_1/MatMul:0:Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_1_1/MatMul"MatMul
+Š
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_add_0_1/Add:0
+JSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Cast/ReadVariableOp:0=Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/MatMul:0;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/MatMul"MatMul
+‘
+=Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/MatMul:0
+MSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd/ReadVariableOp:0>Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd:0<Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd"Add
+¾
+>Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd:0;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Relu:09Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Relu"Relu
+
+;Siamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Relu:0
+ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul:0CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul_1:0ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul_1"Mul
+•
+CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul_1:0
+ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/sub:0CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/add_1:0ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/add_1"Add
+ú
+<Siamese_ResidualMLP_1/shared_encoder_3/enc_skip_1_1/MatMul:0
+CSiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/add_1:08Siamese_ResidualMLP_1/shared_encoder_3/enc_add_1_1/Add:06Siamese_ResidualMLP_1/shared_encoder_3/enc_add_1_1/Add"Add
+
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_add_1_1/Add:0
+GSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Cast/ReadVariableOp:0:Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/MatMul:08Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/MatMul"MatMul
+…
+:Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/MatMul:0
+JSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd/ReadVariableOp:0;Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/BiasAdd:09Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/BiasAdd"Add
+µ
+;Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/BiasAdd:08Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh:06Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh"Tanh
+
+;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_0_1/Relu:0
+ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul:0CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul_1:0ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul_1"Mul
+•
+CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul_1:0
+ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/sub:0CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/add_1:0ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/add_1"Add
+ú
+<Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/MatMul:0
+CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/add_1:08Siamese_ResidualMLP_1/shared_encoder_1/enc_add_0_1/Add:06Siamese_ResidualMLP_1/shared_encoder_1/enc_add_0_1/Add"Add
+‡
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_add_0_1/Add:0
+ISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/Cast/ReadVariableOp:0<Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/MatMul:0:Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/MatMul"MatMul
+Š
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_add_0_1/Add:0
+JSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Cast/ReadVariableOp:0=Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/MatMul:0;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/MatMul"MatMul
+‘
+=Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/MatMul:0
+MSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd/ReadVariableOp:0>Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/BiasAdd:0<Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/BiasAdd"Add
+¾
+>Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/BiasAdd:0;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/Relu:09Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/Relu"Relu
+
+;Siamese_ResidualMLP_1/shared_encoder_1/enc_dense_1_1/Relu:0
+ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul:0CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/mul_1:0ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/mul_1"Mul
+•
+CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/mul_1:0
+ASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/sub:0CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/add_1:0ASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/add_1"Add
+ú
+<Siamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/MatMul:0
+CSiamese_ResidualMLP_1/shared_encoder_1/enc_bn_1_1/batchnorm/add_1:08Siamese_ResidualMLP_1/shared_encoder_1/enc_add_1_1/Add:06Siamese_ResidualMLP_1/shared_encoder_1/enc_add_1_1/Add"Add
+
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_add_1_1/Add:0
+GSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Cast/ReadVariableOp:0:Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/MatMul:08Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/MatMul"MatMul
+…
+:Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/MatMul:0
+JSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd/ReadVariableOp:0;Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd:09Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd"Add
+µ
+;Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd:08Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh:06Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh"Tanh
+Ã
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh:0
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh:0$Siamese_ResidualMLP_1/fusion_1/sub:0"Siamese_ResidualMLP_1/fusion_1/sub"Sub
+ï
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh:0
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh:0:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_1:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_1"Mul
+ë
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh:0
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul:06Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul"Mul
+ÿ
+:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_1:0
+const_fold_opt__40:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_1:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_1"	ReduceSum*
+keepdims *
+noop_with_empty_axes 
+ù
+8Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul:0
+const_fold_opt__408Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum:06Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum"	ReduceSum*
+keepdims *
+noop_with_empty_axes 
+º
+:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_1:0;Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt_1:09Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt_1"Sqrt
+ö
+;Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt_1:0
+<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1/y:0:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1"Add
+ù
+8Siamese_ResidualMLP_1/shared_encoder_3/enc_proj_1/Tanh:0
+:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1:0>Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv_1:0<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv_1"Div
+´
+8Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum:09Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt:07Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt"Sqrt
+ğ
+9Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sqrt:0
+<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1/y:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add:06Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add"Add
+ó
+8Siamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Tanh:0
+8Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add:0<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv:0:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv"Div
+ù
+<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv:0
+>Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/truediv_1:0:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_2:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_2"Mul
+ÿ
+:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/mul_2:0
+const_fold_opt__40:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_2:08Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_2"	ReduceSum*
+keepdims *
+noop_with_empty_axes 
+u
+$Siamese_ResidualMLP_1/fusion_1/sub:0$Siamese_ResidualMLP_1/fusion_1/Abs:0"Siamese_ResidualMLP_1/fusion_1/Abs"Abs
+Ç
+$Siamese_ResidualMLP_1/fusion_1/Abs:0
+:Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/Sum_2:0'Siamese_ResidualMLP_1/fusion_1/concat:0%Siamese_ResidualMLP_1/fusion_1/concat"Concat*
+axis 
+Ã
+'Siamese_ResidualMLP_1/fusion_1/concat:0
+8Siamese_ResidualMLP_1/head_dense_1/Cast/ReadVariableOp:0+Siamese_ResidualMLP_1/head_dense_1/MatMul:0)Siamese_ResidualMLP_1/head_dense_1/MatMul"MatMul
+É
++Siamese_ResidualMLP_1/head_dense_1/MatMul:0
+;Siamese_ResidualMLP_1/head_dense_1/BiasAdd/ReadVariableOp:0,Siamese_ResidualMLP_1/head_dense_1/BiasAdd:0*Siamese_ResidualMLP_1/head_dense_1/BiasAdd"Add
+ˆ
+,Siamese_ResidualMLP_1/head_dense_1/BiasAdd:0)Siamese_ResidualMLP_1/head_dense_1/Relu:0'Siamese_ResidualMLP_1/head_dense_1/Relu"Relu
+×
+)Siamese_ResidualMLP_1/head_dense_1/Relu:0
+>Siamese_ResidualMLP_1/similarity_score_1/Cast/ReadVariableOp:01Siamese_ResidualMLP_1/similarity_score_1/MatMul:0/Siamese_ResidualMLP_1/similarity_score_1/MatMul"MatMul
+Õ
+1Siamese_ResidualMLP_1/similarity_score_1/MatMul:0
+=Siamese_ResidualMLP_1/similarity_score_1/Add/ReadVariableOp:0.Siamese_ResidualMLP_1/similarity_score_1/Add:0,Siamese_ResidualMLP_1/similarity_score_1/Add"Add
+}
+.Siamese_ResidualMLP_1/similarity_score_1/Add:0similarity_score0Siamese_ResidualMLP_1/similarity_score_1/Sigmoid"Sigmoidtf2onnx*"Bconst_fold_opt__40Jÿÿÿÿÿÿÿÿ*ˆB>Siamese_ResidualMLP_1/similarity_score_1/Cast/ReadVariableOp:0J@á#é¾h€¾p¾<&¾Şêb¾Ïs=AÖ=;;ç>wa´=Rä½#¢>áÑ>8¬½,Ğ>dØƒ>rÃ²=*IB=Siamese_ResidualMLP_1/similarity_score_1/Add/ReadVariableOp:0J6äµ>*Õ@@ BJSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/Cast/ReadVariableOp:0J€@ºrú=>ÄÒ:Å=8±>Rªø=u:>Ç~³>(>B¾iÁ#=äá¾i•ı=½œ’¼QŸ?>î½ïÇ4¾8±ş½ùyW½®Kı=“v-¾“‚˜:Øiû½¶e>mE¸>ÔÄ¾¦C½–zp>;A¾õÎo>GI*¼
+óÆ>*ùæ½ğVi¾ªKø½q0D>ì¨„>‚d>¾ŒÂ¬½H£@>íc=£Y9=6õö½5y="÷>Ñ‚Ï<yb6>YŸO¾Çç˜¾‘;>ã•¹½õ_ˆ½¿Ó½#0‚>j4½¹
+‹=íê=ß‚=ıÌ
+>h0>õ±>€>ä^>Aa‡=»9¾Tv¸¼Î^œ=R²½'h>ùªü¼âL<« u¾üe¯=¦@¾p£T>l)f¾ˆ‚p>c¾É=3dØ¼Z¡A¾OC>Š=q[½w‘¾C[>¡ïZ¾<—>ÙìŒ½
+6½ó/€¾CGÌ<%Ña½c®;>]€¼|z:¥îè¼~én>~lS½¹w=ì¶-¾`Zç=ó%ä½_å‡½åÇ7=±ãx¾ş ¾ã@¾*Ö9>.=nÿF> .ş=¬½"OC¾|­Š¾9Q¹½ÁÙä½@xë=Sƒ¾u>{7p>0¿>ŸªÄ=ª#¾‚$#½è¢½ÙFj=–w½Tçô½\Ğ>¾#a>ëµ©=·Ï‚>›`½3´Œ½xÿÑ½’;¾«©=Aş1;ğò·=£0’½
+æ½–şt½TëL>!GÁ½ç=Ô<‡n~>ª'½ìÎˆ½²Ÿ'¾Ì‚‘½$T_½ˆ„=¸ÊºZ}™½‡Nl¾Ã=#Ö½)²–½ç>,n=€3†½¤¸E¾Y"B¾.@‰¾\w¢=‚;>za>>¶@Ğ=´’9¾ºô¶<k"¾ƒÑ>Ö1q¾½â½×:§½aŠ²½½®Ğ=Víƒ<´îG>•£|¾ëÏM¾eL>+8–¾(O÷½ÊÁ=>ˆ’6¾ıáÇ=´½~İV¾Ä‚œ¼Êı>À(=Œ«¼¼f zºâÔe¾¥ÄŠ¾{¿=DÆe¼`‡Ÿ=ÖJÎ=ä¡0½Â³:¾xØ>Få¾ Î8>İEÍ½l>D>†Q:¾RÃf>îv¾xu>F\Š¾Æüh»M>¾lø
+¾Pî > ‘¾9T!¾¹Áæ½SB½	¾a~½ß#Y¾ÍVø½¥Î¾Œ6y>Ä{M>„T»ñúO>bE²½â• ¾\S>Å«ñ½Wı¾½Å<>>0ê¾rÇ½³+.>úÓ	¾àªv½>­Ñ¼\«>-Òw>™€*¾ıÛ½š3p>éš§=A‚o>üÃ>íb¿=(;‡½áJ¶½[´½²é=Mw7=FHD>/ç ¾Ê`>òK¾éF¾o>gç>P7ê¼÷?V½sÔ(>K0>§–>Îš¢=Ñ`¾hŸà»`EO>&„>í[	>|ÂW½©½½”Ê¾½xÂ˜½|±C>~ ½äåV¾÷T>‹•È=Iƒ=¹a¾MÁ)>ßMÍ=Sù½øPİ¼ş¨‹¾ƒ¥S>]¾ï<ºÖ>d3(¾D"ö=Ã­ >1l">¤>S“÷½x¡ü½Àí½öƒ<½c8>5¬Ç<íµ¼0Ù=¸¡Œ=Yê¾»H½Ì ¾àA½´j>>D¥½;è„=‘R¼¼å>öÿ2>Ã¥'¾04ñ<A˜=÷‚Ê½£iá½]òº=Isc> q>·vñ½f²½­ÔŒ¾`{M¾zCb>¢O«=Ãu->Ô?!=©íK¾Fùl=©å¾Ëì=\$Ü=M‚=> —½¬á¾eõ>i¾ğG¾)y>BË-¾ù&Â=ŸÅß½®É½aÎ¼H6=z4‘>äH»5Y½Æ,4>1‹…>|âµ½í4>Ğr&¾|m¿½ùÇ>¾2	Æ½—›„=…†x¾AäT>1gD¼™İ=×Â¢=uJ2>ñå>Gß`>f‚>µC&½şì…¾§J>ˆõ5>Ø÷…½=.š»Jh=10˜=üTÜ¼Á.‡¾| I½4Áœ<I‚İ<Û	¾
+ÜZ¾§W¾bÑ ¾j±é½´‹9=¢],¾‹Ÿû½ƒÅb¾ .•=;¼ïK>‰ïò½kéX>Rƒ>²LŒ=k,>ıY<’=ÙK=eı2½]­½‹\J½ÚM¶<¶ØÖºbI=‰g=§ã<Æc	¾"«>uP>âw>.ÃŠ¾‡ëC½øè+½éíË½+ü]>}\>¾ûG>PÈW=íèÉ½èl¾)>.À=ƒ3ƒ=D5\¾¬<º<KÃ½9q[>€°W¾¯®X¾i1=k;>¾
+˜>Ú
+>0	·>dA>øÙ¾b.>÷ù>@?¾y}=>ÊSœ½¬±]¾Ş$s½ër>óï+>>D¯½Lõ»Ûu1¼ôJi¾< 7¾†©D>¾ù¼À¾œ#>»0½Ú–^>f|¨»1>9C=ëßu>šš>1Ä½Ú›¾Lƒk=$©4>=O¾`U
+¾àĞ=—fq¾dPÀ<úš½^L=xœŠ=k›N¾k@0¾zÍr¾Kİk¾ã[½şÒ
+¾Ñ<°<2‘û<è²½§­œ=û¼<"½”õ<˜O€¾—ó£¾ˆ7<_ñm½øJ>dÙ
+¾åÔF¾"Ú3>É©=-‹3>q&—º][À½´ğC½¦ïE=@tV>A¨O<¹…Ñºb×5¾èo¾	Í½¨Ò=»\½:-={Nb½û<>„Ç¼Ü•§»Š´>Ãö;ÌÓû½9N>Ÿƒ>ÊcO=å·Y½ªF«;{XQ¾ $Ú½qÎ>d“„¾1e>‰/>ƒ' ¼—v>ÓàÒ=ù¯ø½Èz>‘‘½ÎF¼ˆ
+)>»‚~=±9—½”JG¾ÑA)>£t>ÍÀ6¾F¢J¾Dw;¾Pb-¼eci¾5u<¾àS&>hÀS>Ja_¾Záo>u„±=&¤P>;®¤½°“<="ÆF¾ô¤†¾åVW¾Z 	½…ˆ>t.2¾f†o=•;±=EW>«¦}½z½©¼´K¬=íµ
+¼´Ã\½ô*¾¶I"¾©¾Lsû½ßA½–=}@ =³_½c>Dì%¾u=’¾çZ¾#v®½e¿->ıG½Ô@'=‡n‘½]5¼¿èˆ=.Ï<¼»->`‹¾ÈàÙ<=9¼LÜ½-áé½Û>·:‡;’‘R½Ó è»ÂÕ‰¼­­c>2>µ?%¾Ú6Â=z²-=|8¾É‚}»«[@¼tV>Ù‹>`c=>Í®~¾ÍKÒ½TxN¾¦ˆt=ï+>ğè²¼Œ\>nÏd»]>¾â„=+Z`=Kh¾6”	½ªMğ=Sá°½b¸>:µN>e|«½Ù#6¾ 7`>ê
+¾M³D>Kï¾Òº]>Ÿô=Ù(½¼E½H^%>Uò¦<¡í>½üÃ=y'>Z=ªÏM> @>™y‚>£[Ô=l2$¾Bsi½-Ú<‰Ğt>Û¡f>	C~>ßß>‹Dƒ>Îß9>-Ê=ÚèE>s¹H<‘?ô=-§R>^y>½s=+iH<.íî<îây¾2e¾š">Çø™½ê&>Ö-»tÜb>kHõ½\¬<½ïT>«; >ÓÈ,>›XS½Ç½>=¼>Œ[*>´fV¾œ ¼=÷c¾‘·J=sGL½¹W8¾Oo<¾ŸC_½Ú¾÷íd¾-‘G¾©óø=\>Š<½–’A¾İÃ®=) >ÛÙ‚==´>Àf!>>õá¼¡Qe½ŞÆ>Ê÷½:ÖÊ<ëĞA>Ss¨=Bq¾Íº½`àÔ½B[C=ü»I>³ËE¾‡Ô»äG@>XÖ—<š–>öÌ>©<½½Qû
+¾FmÙ<LŒ >»–½‰Ë®½@Z¾£Çc¾Œ£T¾!%¾Ôè¾QÕÎ¼~§u¾¯?ó=z61;`Ùt=,œ«»9=Ÿ¿è=ä²½‹Jo¾Ëfv¾¦›?=”Ú>9¾_>M¥´=¬}·½Ï> %<>8i¾7ŸS>ŸÚ¾bgR¾=æú=ûŠ=+eş½n<‘=æ=;¶=Ãæ>ù=RôÏ=Ñ¼0<üR)¾ïm¾‹€`¾•<g>Cş-<³Yç½¤y¾=”ÜS¾P«=¼èb¾ÛãÒ½¥t‹>U\]>$o>Ll ; Îî<*Î>ıNõ=‰Â¾~Š`¾nm;>¯\}>±óT>—[¾q„y¾G‰¹½õP>oõ\>Ù7Y>^º¿=àÜT¾«&>w‚‘½pÊ/>eF•=DŒ×=ª¼ƒ¾¥=fsp¾›A>=g¿-¾“$¾ìSÆ½_ÇH¾\æ*=Ü~T¾A¼½û‘=Ê 8>S¾ÏOY>™Ş8=€š@¾½Å¼ƒğe>È,˜½D‰Ï=öâÇ<ãÛ[¾ˆĞm½º²½‚`>†‡8=ÇÏL>GéJ=Ã)>‘v„½¸!W¾ûú¥<\¾õ¼ìÍ*=·‹¾©½5>¹œ¼òE>œ{Í¼Äb¾‰n&½—‹x>¥×h=ÿ—‚>x¢*>S}j>³a9¾Yä‹<Áú½ü$n=Í¯·=0`½œˆl>UoA½~İa½2m?=Jğ°½Š½">€#>àD;½Ùíì½¤,¼ä92>%š¨=ŞsÏ=»%>òPy¾a]]¾ÔÑ ¾.ø!>ıø“¾‚ç ½¸‹½õ¬f=×GÆ½Ïsµ=Ñ0©;j3İ;à€›<	e™½)>ª)ÿ¼ñ@ÿ<Á
+1¾Ï½bV>ùB>=¥‚g¾6[¾F’b¾D’ ¼Š=m<O¼u>Ò¾…õE>á^å½Åi`<Ğÿ¾&œ;¶©\¾˜$>ÔP>ëj^½(×>AÇ=dğ<°§:;FF>U“> Qª<\m¾Ã”>•>šŒi>úò½…x=\Œ=CQ>©Ã½/½z=A]*¾¹~.¾‚KV¾‰2=ƒé>~Ÿ¾Î—Í=†Ø½@%Î=Ã¾7‘w>‡hë=É½d+G¾×ûZ¼—4)>-iK¾¹ƒ2½\×¼Iƒ®;kÉ½<ü¤ş;Wy)½œ/k¾l<L²>>
+•´=üQ>½B>RçO¾G´Å½´S¾ sù½z\>Édí½°-¾Fø5¾g Í½ß!±»öÿ0>‘ìC>ÔY^=|kP>úş=F×=Õß2>„ë…¾5m=•U)<FÛ=wÃr½ËU =–¼x¾Na{=]ğ;Œ>µåU=)w`½¸)x>Ëèø=bQ‹½˜r=®ı”=&z¾-ê°¼Y!ü½fk¼¼‚œ½8‰¦=Qä¦>”ğ=´Z_¾%ã”¼mï˜½~d1=éNÑ=}+>8°Q<æ‹½à(º½v¦{¾|i¾ƒİå½^m(<Úğ>ç¾‰?7>p=”¹= ñ½X Ë½‡=¼rï<ÁÃ±>_‚¾ò‡_¼²Ì&½]I>šğo>›Ã½¹e¾aë>D‰h½Óœ:=v›’½Òp‘¾7ªB¾@a> €ô½òÙ“=­$=.¸ƒ>Œ<>Ù¦‚½X4!¾°„½JÙû=õ€½¡ÏÔ=%ä…>o…<A…½À;=¯ı³¼éWf=:­¼°jó½Ï8=N1Ö=st¾éİ½›5*¾~·=÷@Â»à(Š¾Ü>ÜÔÿ< <ª½Æï¸=Ï‹>D>o›Ï< s¾Ÿå¾µ2?½±UÎ=j!Œ<Hƒ¾÷‹¾šG>ÆSÇ=÷{£=àGi¾†‘.=£œM¾÷ëµ=“6G¾Šß1>Şê±<l÷6½Q?Ô<.‘æ¼1Å½ş¯]¾YµL½Z~¾nèD½ãâc¾ÂíQ<™iH>ø„ >–)=åŠ"¾àä@=Ê”1>{¡›=2_j¾!}E¾L¿*<ZF‚½×4¾Éßß½	e‘>‰öœ½%ía>şvH>áQ>Ï4”½n¾¦ô>™ù™½¢Ï ¾üeT>Ã»g¾°Ô=|à¢;áğ=gg¾äJ¿½^&í¼sØ:¾®d¼¶óJ½ÔŸ5=öíe>gŒ×=<6Ì<•E¼ê+¾ÕÈr¾É ºÍ
+%>$F>ñ]>¾µ¨È½î+>%¢f=ûs5¾Ü|B¾Ú2¾Aùª¼Dâ‚=¡.¾½’³='+b¾ÿK9¾ÁX=Ğ¾A£<›âq>T¡<^¾–<=(9(¾(WG>QÎc>{K>ıåv=ƒEº½‚‚½ÊVé¼àQ¾"Õ=Õ¥=Ğ¥>ñ4ê<]‡Ï=0>5¾ˆ…S¾Iáû=¯ú†¾¬9>\Â0>×^<dÑ¾É=ş´5= Â¤½½¾Oı\½’
+O>Érë½; >ÀÃ >·©¼<”ú.¾½'“=áj½«0¾Âô]>4î=I}€>§<¨=OÊX>kÃc>ã's=š|=êıê½¾©C>ã©>Ê¼Õ0É½ ½•=æ«¹½µ-é=æˆ“=n¿H¾V|²¼3’4¾x…²=¾ı¶r>LÔLº­ÿ.>´H<õûã½ï	>œáË½­ƒR½·ó=¨ó>Îtƒ>¡š=ALÿ¼|y¯=¯¾C È:\È:¾ÜåX>¤mt¾äËh½@§½½ÃX>ÈI¾W²¾q)¾ÍØ>ØSë=}Ú½49->ê×`¾aS4¾tI=JH=Û_æ=8Ÿ
+=á6>xÏl>“¾ùx½ór½ûl=½.=EN”¼êI²º1>h‰j¾M=À½ †ó=…T=ÔB§½­b<f~x>6MF=Do$¾•„b½g/i=¾“•½ÜÚ›½ë•»<Ëä´½µ0‚>º˜M> °>ğ‡A>«<¾W"¾LsÑ=Š•Q>™ˆÑ½¹ï¯<«û¾¬T½Ëé=DïÑ½êJ>Mş¾íM>Él1>£a+>ny›»² >°iF¾GN>ÖTF¾Ãog>3Q¾uC¡>îÇÁ=(ğ>×4„¼æ6>_B(¾oşm=jGI>¯¼l>[Ã½z>èWî=?7T¾hè=İ/é=>Fl"¾€”½æá>€C>B¤9Ş­/>}=¾¢|²=ù¼‰Zl½Mz†¾œ¡z>º«¹v=q
+e<]M¡½„
+8=Š#F¾9À¾vÓ=1Í>¦‰<À·¾¹“½Ê£<cÓ>yo¾“`ã=´Ş–½%C9½I}(>G>‡ö’½÷3>Rì½Ù’½Zn
+¾~£]=Öá1¾3;²=·ƒ¾–?ˆ>$‰>,#¾n×¾C„¾Ö¹Ó=ÉB>‡Ä¾ÇH¾/qŒ½ Z©¼/¾;ÎjN>å*>w2½€)>²*©½¦Š2>âÁ½Úw¾LbF<ÅÁ=<ß6>Šä*½7½¬t¾eùI>ú5€¾üUo>fª=k‰>P>Ues>ík«=Te>³’¨½‡~2=ß'¾³éK>«*¾Án\>_q¾€–¾5„Ş=éã3=;¢=¢`=ûz=`s¾Õüw¾”$=>áæğ<‡F¼è{ <zà
+¾Ô>÷Å»~ÇÊ=Õõ#;/i<¶z¾Zy>…¯Á<ë')>¯á½ì„¦=Œqû½ô»U<ØT½-­½–# ¾WÆŒ>!4¾>›•>iŒÙ½æ,"¾œ0>™<Èui¾Ş/‡>ètp¾¿àL¾n-9>>ø‚¼«şà½rT´<™6¾dÚi½¡Ü´½¾ìş½ÅSÈ½yŸ¾ˆk<"ç3=ŠQ=47Z¾v¹Ñ½Î,>ó¾v ‘<p>ØØÌ½¤üÔ=!ÙÁ»ç·&>úæu½ŸT%½-¢>ÿ3¾p4w=—¥¼½Ç™j=lh>Í¾„¨¦½&€}¾óN>Û¾[Û—=9+m¾\ …<g“a½L5Î=±ô¤½UO½hJ£½¤;´Š$>ö ó=z;¾ø5¾YuM=ïçS>‰z8>p²¾^Ê	¾(š¼“èw¼¾8¾×T>Ûµ>T<>ï8­¼J¾[;>Õ‚ >õ9C¾Í™.>§#½üP½l@!½½î/>nÆ+>ÔM¾›­½zæC½­º=Â'›½a—k¼—İà½–{Š¾ÃˆG¾}Ü½w:>4ît¾0C¾ÁJh>“Œ¾¿Õ½Á>ñYŠ=Ñcì½)ª>¾]¿D¾¡ºd<öp¾K4=>Î6>f²½7G>èé=±[Š½iƒÖ<hf<šº(>ô€O>?C>ºæ½<š½ÑB‚>á×/½ŠñÚ½b¾Ë³ä=r›¼9Şé½ó-¥½iN€¾7%¾uJm>äí9¾lKR=±%>€ß¾
+àİ½kÁ¬¼4!Œ>ª>‘ ¾_C¸<øâ>&ª<bC¾¸×=ÆÓ½=GÆÕ;†)	¾Ştk¾İù¼»V=9‡>ßxf½g}1<3drºÜ¶\¾4b¾”y…>l1=»ã{½¯ÅE>s›†>NNÈ;z	Ì=îw¯½iÅ½Ï=æ>æ7>6ı="Ñv>ı¯î¼–.¾ûÔª½“ƒº>ò¾ÇÖ›>¶¼H½üô“¼ï{~>„À„=L(N>Ø¹=€¾«I>ÿ
+y>,XÈ½ë>€½¼s†½+•½no{¾òc¾º'X>©v¾fA½ãı.>¡áE>ÏjB¾Ú_®½~k>iT:>6j#¾Ê.¾¦·=,ƒß=YÑû<S>¾ıš9>P‹>›İ.>w°=Ã=]2]¾€âE¼œî¾D‚R>Š¦‹=™Ÿö½c+u=‚ë½(2y=À	Ì<Äƒ«½ûáC>šöÊ½œQ=>Ñ­>‹İ?=&ƒ'¾GX>K½Ñë½€	!>'¹½n<'<\ëã=3˜¤»”[¼VI}½@"Z>dié=(İ\>q×={Â>£¾ÁÌQ=8Ù€¼Ú™>PÜ.>PH³½Ád¾Ş*>EO¾0ğH¼ÛMÇ=)0¦½š¬¾@¼>>­ı=ßš1>*pƒ>Ìo=ç	×=§89¾‚0¾!ıe¾[ş„¾‡òq¾½‹®½ö(;v_>>1D ¾s@>~_ˆ<…AB¾áR&=÷êœ¾˜à¼l.>J‘Î=Èİ
+¾Ú—s¾p >-	Ç=>ƒ«=·Ä >Ø£=‘l¾}Ö<¢õ/¾ƒœ<>‚=;×=4L8¾ˆ»=¾Õ>&ˆÖ½/ùu=•#¾®¸5>ˆW¾_ûà½49½=ù|!>|^n>Ÿn„½Ø¾¥»=š_Q¾X9f½ÿpx¾?–9;6¾™ïá½çf<¾QVš¼)-8¾Œd¾÷›¾Ÿ„Z¾xŒ¾ú¾%”4=Ì¶>Ùíw¼8ûK>Ãk>¸~î<5¶è¼_^>Å¨*½î¾Bw>íğm½OÑ2¾œ*Ë½;$[>ŒpŠ<smD½ÁıN=Çy»tÃ½šëë=8#
+¾l1Œ>ñÊ=”Ì¼ZZˆ>D¦>¢Ø>š-O½Mtº<ö~½µR>ÂÎ{=:>¶ÛÁ½Œöé¼½Øƒ=9®½¥¤¼’:>Òß¼È‚…>ÿ9Ó<µÕÊ=õ.%>sÁ<é•²=íáZ¾ ¢>½·<†>ƒõ>Ş>nÉ¾…Û=G©>Á=l>XÒ<=6\(¼üd½‘,=‘6i>Ø¦ë½HÊB½gö~½òÛ4¾ñĞ¾ºp¾´Ê½kÂÖ<ŸgS¾ªƒS<¡Z¾z‘½ZLb¼b·¨<ìÒ‚¾­kË=¡3d>!å-=‚‰/>G«`=“>jªü¹Pìƒ¾Õõ	>²3™¼ÅÆ½ĞÁ<u>nÚ¸<¬½Û=Ì/8>¯|>Ö‚½«=ã"¾Èã÷=Âõ<5ŒR>‹Ÿ?<Ô2>ÚÌ=êŠ ¾ò½İ½¡7ü=£åÃ½Ö.¾S>Çç4>?õ\¾N•=Åê<¾u«==³æ¼ïÃ¾¸ª = Í=§¹ï; UP=âL¾ÑtŠ¼Qlğ½~7v>bÁ…<9,½m~·=‹–E½wÁP¾`ËR½¨V~½òA>ùLX¾’Ğ®=^#—;çP8½õeı<ÿï¾Ç"¾:ê˜½õ÷w¾y¶‹<êßÒ=1Ù=©$;>7¾bÊğ=‰ô¼#ñ½p„Ä=W1¾H©#>Ñi¾€Ì0½`sÁ=lA»½ã0¾«úe¾·Ş>±¿¼ŸA©½YöÔ=Ì?©¼z¬Ğ½5%<¾„>~¾¸Ø¼~“(>"·Ò½§Øb>SD ¾=‹‚&>Ø–K¾	†s>±F ¾ZÔ¼Å
+¾óŒ½„ô¾ı>(ow>c¾!>‘½-Ã;¼œD>Iav¾
+jt¾øË½S,{>‹J¾ûa=B=°ËÕ½ù¿×½~Á=êR½9ì¾&÷½ˆ+¹½½ße¾Ü=Á¼;q/>MÒ>L=#áŠ> Ÿ<¿>N½É)'½øY¾|ó7>J?³=u9[¾3ú©½¥òâ½«º¤½køE½u:Ã¼Ä¶g½xâh=
+˜Ì<ÆAá<È7ñ¼\¶_½­Ò>ëÙf¾°‚D=åÌ1½ŠO>`9U¾æ>>FÒ‚:uZĞ½	RP½B™=>1¾2’‡¾w—Š¾¹R>°5#>ªÀÅ=äO“½X^ ¾2²)>lşd>°ò;L>â³J¾Î¾Òˆ.>„F¾’¼¾ˆk >ïHú=ƒIL½
+	3½í9š½¡
+y½fçô=)mŠ½áê=—:=>Ï¦¼k£,¾I4²¼G>z=×Ü=¾û¾sè&½‡çX=I*>çyM¾.`>·‰>Å>/¾Aø’>ÙYR¾Y—M>}(¾ ã¥½¤æ&¸l#¾gŞ½×¾¿Èè=:W
+¾êm†¾^!>*Ö BMSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_1_1/BiasAdd/ReadVariableOp:0J€v…P¼ûa]»Û‹¼Å»¼˜#D<€Ân=yÁ¥½úóä¼ÜÀ»÷î¼¤_‹<ş’ƒ</·Ğ»u·½˜ú¼<&®»Rì¼š31½®9Ñ¼SÁ<™Î-½ÃéC½‹«B½^¾	Û¨<cço½é~'½Œûn½@Z½YX\½Ãä¾•»†=*Õ@BJSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/Cast/ReadVariableOp:0J€Í‰>+AA=î²ë½€ëo>T’¾ò„>$‹§>VZG¾Ş”»‡ñ=>Å¢¾§E½…Õ>¨a¨=·'M½Y‹>é’¾\*R¾•[=Mš¾Çkf¾’¦'>ífË>…º/¾ükD>²İN¾W¶Ú»iä=“Ë>+¾K„Á½Fÿ>k‡¾g*>¬¡ ¾Âé;¾ ‚>\Ñ3¾\©>‘->™¹¾¤B>‘Ø!¾jnÔ½|×>Ë—½í@ ½	1¾B¡u¾ù=Æzv>×u–½ou”¾ä/a¾ÏŠ>´­„>Šù½ı		½£¾PF¾#‡>ş‘>
+:‡½òÊ^;>%;±>µÌ®½Â0¼Ï´7>¨÷=h³ö<O¾]>dil>¯¾15S=Ş®¾‰v">=ÄŸ`=W°N¾z°¾fn‚>5J¾7Õ¦½ïd¾äÚ¾±½œ=½j_>Ò'"=ı†¼T½â=õy>0¼[¼R½k¾?e0>Û<úÒµ=š>9HÜ½00]¾÷ÔH>v¿¥<¹ôÒ<ñ8¾D„Æ½İmÁ=rÄ°¾Üj4½yÑb=îşì¼1é½8›=Ç=½ĞhF>ª»ØP!¾Xßj>¹.‰¾gğÏ½¨úó½Íô”<ŞM¾]`¾,F˜>µ©e>Í1e½	]Y>¯º½xRš¼8:¾2 û=½-¾Gg–=ÒSÇ=£Ï’½/e¾ès =|]<¶|t>M­¾%ÿ½‹½my¼;v÷=ï»å=âì):Ì$Ç<½¬—>¤"¾-<é½OE°<Qàr>ôBŠ¾BÉ¸½¤-?¾îJ+¾TôR>Á¾‰œ]>úŒI¼ù~½ùb˜=t…¾7Q8>ÿ>H÷¸¾t·F>V_²½D?2>'–½ş?æ½1Ê\¼û£½ê›½×Ç½p>Y>SÁ;¥8¾1¶#>EÓ‰¾4‰½1>k™“¾™X¾3Õ<½Xh½GŒË<Æß½8Ä'½œà¸½6kE=˜Àµ¾sã;ÌKá=u_˜><	Q>Ö©ª½xÍ:=8‘>+`Ü=ò'¥½ç ®¼hK6=(›	>åS ¾ıÅ¾}Äs¾ïíe½XŞ<CED>dŞL9vøG¾`¹¾úPı=S©:½ë›:¾¿»=şJ¾€İ¼8‚½SÉ¼:Õ¾^$>Ÿ%g½³x{½Ün =1_™=B=DO—½‹C;¾,¤½­Ğ¡<3X>zg\½*¼9>L¦½“<„îÃ=Ç³Ã½".É=˜ ç=?¯½˜m’¼=7]>¨ª>‹Ü> ­T½è å=z6>xĞÀ½OÄÇ½ÒË‡=¿şA½—_¾S>–Sw>,<L(t¾
+5>Ä^©=ÿ-¾CEl½¿>i+$=õ1†¾vNÔ¼1u!¾êã=k+>ÕiÒ½WÉK¾ªj>†ò»½.õ‘>…ê>ÈÒj>^CX¾iß/>‚x,>²€D=ŒĞ =šM=à†N>Ñ“=}qğ½_rö=&O–=i8;<ş=4w¼jh>bF'¾Zj¤=ÏFÆ¼Í/>Y
+¡¼†>oÓv=ù?§¾•[>IÄ×=ùı•¼ÇÊ=1¼ÆW¾óYA¾ğaA>}Q}>n>û¯¼ k¡=áUz>ªØ>œ€¼="¶œ=­‰>*Ú=`×½nñ½è´®=‘»ß >”'$¾Ÿyà<ïr_¾Ğái½’j¾X‚>o>pUõ½ÿáî=oîA½}ßá½»˜äw;¦§#>Î¡L¾J¾ŠªŠ¾®&>xÕ3>]z½N–¦½¯é =Cc¾@V”<"gÂ¼˜ñŠ>KÄ½¼á=˜¸O¼V=<›0C>SZ¼`ĞÍ<«~»¾úÏç½¿<\•½º¾y½`[Q¼öõî=_—N¼ƒª½*îY½å)>“}¾ñöˆ>É¾á½¦e½ã½y’m>ò(²=9!=0‚§½°½¨ƒÇ½Ô|¾QÊM>R¾„G >à\/¾58>¾¨:…Ÿ=o‰ã½çF^¾‹>é¶˜=2‹½—è»¨ƒ1>2½Ôe8½	…È=»“`=`°I=¥>İ!y¾¾
+&…;`3î½wE½Z2>}Ç½/
+í½³ôT¾ì<É} >=Ôñ=9 >´ù ¾Ç¡y¾•…|=¼W*<‘4T½ë«¾Ó _>8W¾B·Ÿ¼˜@;’½=}E=“±ø½GN<¼É >Ï#q¾ÃŸš¼¾ÖÉL¾ö×8¾Jo½0p'>…‡W½”aı½V†>>ù=5=µ;ívñ½°-V>Ş¸¾±fú=Zl‘¾ìzh=qÊŞ=ôîG½ÿ“­½Ë×$>pºÈ½$ÚĞ½Ãíi=ï¨>êß¼ÁíA¾Ík¾[·O¾;Ã>¾ÔÍİ=éT>î°Œ>÷fŠ¾îh4¾14Š¾H…l¾§<‘t >üæ=Æ!ì½}òƒ¾A*>­¥½N)C<n	Y¾e™#¾ˆG>Ğ—)=ÆÖ½œ0q>xaH¾u‘¾©—>ÑÒY¾,«·=rĞ=L_<>·—_½Nr>€$¾F<>ñ&½1º¼½È87>X±*>‰>M½Rô¾sü9>ä¾5?€½¡µv=ı^/¾É8a>13½@…=9m.¾yŠ>ÎÍ!> …z¾{+(>{Oª>–\¾¯Zï<¡½‘=T+ß<Ç,<B”5>ØRƒ¾ú ?¾Å=»µ	½¬å"½^.É½¬/!>Ò£Ú=DÓñ¼øıl>ªÏ>½4¹>`u»•ù½$µe>äŞÿ¼;¡Š¾Âà¾¹ºH>.º½>ë~½v2=›É²½ÛRJ½|Ft¾A2> l½Ï€½æŠ¾ï@˜½P—Ç=":>yìİ= İ ¾Ş‚è½’ëA¾bdÀ½s¾F:ú½µ
+!='Íz>z{W>~³ğ=%(!=HTb½‹:J¾ 2`¾é™>¹<¼|e;íö¡9H§¾}¾ª—¾ÌYß½N'>Î»Ä=N½*ºç=¢÷+¾ú%¾ÛÍî½¼±ô½L_¾xt@>ÎÜ.¾í~…<§¸{;¤ó¶½­<6¾µÓ½/#½gÜì=vô½`Ï”>ãï&¾:b¾>#>cpb¾;?>µÊÙ=äÅ°;xBû<x:ß=vgV¾l¡>9™?=ø=¯¬9½¸‰>-Äs=WjÀ½À”½½v>Î½¹
+C¾é—¾Á„Ú½.bl>—š=úÂ¾Æ\>&ıß=TÇ =>>¨>bÔ•½)>¸É_¾§Ù>Å½w=óÖ[>QB\½tó|¾öU>º¥«½fâ<¾p¹Ø=Jû=Èv¢¾ìì¾%=ê)º<¥Q>€`>§u7>$È¿=Ã‡+¾bb>5—>ål[>ë-Ş=Xõ·¼Kíb>e¾ì½í–Ã¼˜ğ½¾3>»ÑW>åd[¾róÉ½ôc¾>¾j²s¾iÚ>V‚¼bš½dŸ¾Óô’¾hy_¾H‰R½HU)¾e<¾²=4}½ô’½·e½&Õ©½Ü»&>«r>1Ô¼
+¶Ñ½×z!¾¾3v=*Ì	¾QYf=Rjp¾Ò2Ş½“›À½3ğL>Ï|•½®fl>œ$%>÷•C¾—ìª½²Ì½é'æ½ê>åaÅ=Ará=¾¾=‰¾\=½¬J¾¹Úå=Ë%ë=Š))¾wò¾ÆŒK½ë@İ=®y>zùd>°bl>~]a½3ŒØ=jFÊ½Ì˜¾¶+>š!>ô0>i×‹½G9>?j/>Û1®>/ˆ½’úª¼Ié½ÛJ°=b¬«<Hwø½>ç‘<¼Ûª=©u½KÑ¼%ç\>KÙ_¾¤k½æµ!½>¢¬½1#>¿ñ>I'>4ç¯=XÉ`¾ê¬t>‡|€>b·Q>s
+½­ûÊ»û	‰½¡Ì9¾X4>‹œ¢=ÉÓ>Ód€½†>[H‘==:>÷Ù¾;%½OÂ>`~>ˆ¡±½kd>âì;`kö=FŸ=n»<–ûª½²¿û½Õ÷â=Š`H>Aqæ=ïO0>QB[>êÓ¾Èsî½QF„¾Ü…=\¸=îß¾õ!r>KEj¾!tç=û\²½"½Jº,¾¢÷x>ßJ$¾(–={é½Úµ¤=[ />®‘ã½‚×ƒ¾ÃÚ”¼Ò’¾Á¡d>s>WÆ½ÍÍY¾¬je=ujR>‰…2¼Io7¾wQ•½ûøM¾½Ò"½µİ.¾Öâæ=Ù¤¸=skí;ç½æ/2>™îü¼]U¾õjä½¨"Ú=?ˆö½‹18<ù±’½s¥¼Z/+¾Xñ=+ò1<Ñ«]¾¡W>àW¾j{Â=ÌÛï¼QŸ|¾(jl>U½n°¬=T>6=ÃÃ*>Í‘Û=a²ü<&7%¾ré¼WhŸ½Ázw>h =½<2å½İì:>;ƒ¼dÙm=ÍV–='a/>÷Yo¾ûÎ½–ú¾˜°R>‹
+z>Ìy=uı:Ÿºl¾)ãn>XàË=c£>Â<ı±h¾M P<Ù|:=¥½ó`=LK­½ùĞ½­•¾ôĞ'¾µXã=:ƒñ=|¯¼=–Ş¾-FX>–\õ½“ô¾Ş
+¾YHK;Hõ¾=6,>Ş^½§M¾NW±ºˆgS¾RØ)<Öê¾<:5¾Ô¶+¾Gã„¾äeN>y >Z¢>zËU>–ï¾ıL4>„º¼
+]¾*Ö@BMSiamese_ResidualMLP_1/shared_encoder_3/enc_dense_0_1/BiasAdd/ReadVariableOp:0J€õ( ¿xÀ½ùJ½JÁ·<¾tÇ¼¢ˆó½th%=:¥¼Z)¼½<oT<3F}½”?½,c–½ğ¯İ¼n¬»8·Ê¼ˆ6Î½Ì¤¹¼ĞÊz¼®ê<¶!­;yE<ßR¾d¶<½ç2=ª§¯<˜Ñ	¼ »¼ç)·¼"bU½où$½Ò=ß¾3RÀ<kXæ½L
+Ï;îo”»m5½ó.Ò¼’w¾½íï;VFç½@3¾®İ½­6¿½UhD¾VV½"Ù¾Qº½¢•=“8<ÇÁŒ½µû½ˆz!;Üˆ½ºßB½¡&$¼ ½¦]ö½†=X–“»ã“/=T`á½”§¼ñµ½*Ê BASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/sub:0J€/Í‡¾M$¾É#¾u&N¿Q´¾`•Ï¿¸ôh¿*U¾üä\¿Nù¾µ'¿_Š¾?¾V>¿Çß¿Ó0¿*nÃ¾]Ã‘¾ëÂ¾RJ_¾eDÌ¾Øº¾Ë™¾$Z¿*%<¿¢á ¾u¿v¾ö¾ÿÏZ¾ˆ]Ÿ<àı²¿Í":¿*Ê BASiamese_ResidualMLP_1/shared_encoder_3/enc_bn_1_1/batchnorm/mul:0J€W¾`?•ñ?Â¶L?„—P?ø]—?{–\?æQ6?!¦s?µm?}j/?ˆ?@nD?Ş¥?iÿR?¯‡?ñB¦?à4?S?zp?Õ©f? ?Nê&?lt?„k“?µ#1?^îl?Û¨:?”ñ#?Ô´†?÷‰&?&Ì[?Z?*Ô@@ BISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_1_1/Cast/ReadVariableOp:0J€@¢¼~>î>¾HûE¾İ='@>dg ».¯Ì>p\R>‹„Ë¼Û9Ù=8‚½M~N>MZ_¾#Ó†½÷E,½™]¡½o3>&"2¾ÍÏK>ÊE)¾6½­=	>;›Š¾[2¦>NÉW=G>–º…¼Nñ¯>Ò¯—= áÛ½£kƒ<}T¾=ãÛ=áU>Q”c>]Ná»ÑLF½¢„¾Yâ8¾Õ_½¢t—½ó™É½RL>/V½'âJ¼/*=åp/>£z6>”b†>'$½ù=/Ò7¼Õk+¾Sƒ¸½«;>V°Ú½Kc> \©=„>‰½ò½d0>˜>Ov]¾œ>//>¼8¾yG.½Ò€¾ ½O4>(\•½¡~m>­3A=À	Ö=Ák)¾Ø˜û¼>B4>‡/½[{D>w4¾ëÙğ½+É= >‹Z½JO1>ğõØ¶0Å¾:®á=v„©<—”R>lS®=G¾™Æ‘=6>=“¾ =>•½Èw_½~‡½DRa<ã P>—Á=÷é5¾®‡¼$6é¼GW7=X¾¸Ik¾ƒJ¾ñ0¾mMH¾+0> ü0>Ì¿S>7Át¾(÷>åôø½áÒÓ½@¾Ï–`>O:f¾U0¾¨¶K¾æda>–í¹=D‡(=òr4¾Œi`¾dDA>V<¾%°B¾¼ÉÚ½b/½IHI>AÌè=¿ù¾¡ñD¾¹ße½¸uú½e >q’S½8™	¾N3¾µIn=‰5>Ø®R>ÚbŠ½íÔÓ=I¾Á°='ç‚¾Á7E¼ßÇ:½\½µ9¾şãy½ë!$¾˜4>Ù½´û;½Î²¶½é¢y>£Š¸=Ê+¾Ì
+ß¼ôæ=°òT>¿Éj>Û6>‡ºæ=Ü¶!¾‘§)¾5€>0Ã>-¾ªí=Ww·½²&:>—¾Î“n¾éÿŠ½ôÄ«=OË@>r1B¾x#I=Ö?>©lñ½°í> S½øM¾•Ï=#ã´=>¼>¦âŒ=ÕS!>Î¨ÿ=`¿F½RF+>M‚>ôRM>o>5¬‘=õœ%>ğ¾=xñ»½9¾1Ùg¾LeÊ½´¾¬½-">2¬v¾×–I>ˆ,>„É¾ÏTĞ»&t»Fİ>Ê‚=oN¾ O¾•—=»¾–ò¨<”c¾Šk¾‡½3–Ö½ÓZ÷½@¥œ»áE¾QO¾ÄX*¾¸˜=NÆ^>áäÒ=Òi>M^ =¿Ò¾Íó4>ĞBû=k¬=öŠD¾·»­=×¥ ¼ôü?=ï@C>+Ù€=&ër¾^k=$ç!>;€½~4>1E¼ÅTW>–w|¾¸ù9¾rÏS¾3=>"¸=°Ê>!K¾¼AK>tá2¾ûót½Ó=-Æ½Ka<­z€¾çâ ½&fÊ=)«º½Äh¾)e÷½™c,=çà¾	6¾[Fb¾TFà=‚ƒ>.,»:«¡½ešº=8•>HÑh½OI˜<µ<}›ƒ½Nä8¼#A¾-€©¾VÏ0½.;>&Òe>	r½rÈ8½BB½·Í§=ç¯j>õøp¾pÜ“¾ ±˜¾K(>¼ÀC¾MR>ç¬Ñ¼EJ>	u>àÆî=˜ø)>c:½ŠU>ß ½»‘I>½¼¥Î‡¾ÿ8ƒ=û.Y½EÊ@½„¢ò=¹¸ß=¯¿‹>’>®;>ÿl•>g‘>[ó·=E­I>z(¾û¾ÿ=TH¾
+\5>r-W¾ ê›½_M¾{‚¡>Û:>å¶¹½Õ=:>	Â>õñt=å9@=:6e>‹ƒ½šµ¾<”vo¾é“	>»$¾İ>Ğ{o¾Úé½.´x>˜¾Ü:»¾¯=LÓ­¼½Ù1<æM?½‘vÎ<ÎQ4¾ñ˜¾VÍÜ=¢P¾¤÷Š½£¼|ˆ¾Hæ!½
+è_½L~Ñ½•:`>ß"¬½áÊÈ=Ş¥O>ĞF.¾ğÑ—=ƒÌ€¾Ö•a¾ÕÒ>’d
+¾fª¾Ñ¾oAŞ<*§=("j>Èº=¯¼Ù¼¶Y~½#k€=²ô=P÷è<»Şg=VÍ»½HûG¾BÒf¾Î—¾’·ä¼6•¼ı
+B>ƒ#¾-j„>Ş7¼ŒŸ=ENr=/‘;>h™ı=G7¾É£B¾E‹>)½V‡ÿ= Ğ=ÉCû½ùM¾`ê½Ïb½$w>ËI¥=›P¾wŞn¾JC½ªs£½Mà<¾Šx½ ¾ät>N“­;®ÿ»½ov>„7m=Fx=§¾PÅ=rÁ< ùå;|>.,-=àôl>C,e>)>È<aVA¾Ù#N½ßù„¾Ø‘Ô=
+ Ä=¶é¯¼æ€¾ğ–”¾g•M>-I„¾ä%¾	N¾g­M=!f>u;=SªÙ¼Îõ
+½9ï¯<ŠV@=>½…¾+½µ°}=P¾a‘d>‹ÿ|>ĞH½¸Á½Ë(=I“¾D…¾9ƒ¥=3E=c¦¾Ãıs=«±½óÈ†=æê=¶„L>ø´&¾íI*>ÍŠ=ƒ,[½G'>Ó¾}¾Ğ¾>l¿c½¦œ;²S§½‘(&>1ø0¾”K=GR<P®T=}=½êEI>Ï‹_¾œ½­»Š¼»şŞ=ğ|¾®Ø=–Š>Ë²â=y½Q¾{>Ÿ¼Ãı">·ü"½n>ÔÄ›½Ÿ†¾á¥¼¼6„¾íA>ƒm ¾ÛÆå=·F¾•/C>;‡´½„Ò¾Cà½}K>§Y(¾F”c>·ì½BÙy=,òI¾m¾£˜½‹5½ÏĞ¼íLr½Ø6‡>©K‡¾®˜=bå9>£¸W>.¾ÎL¼=;¥=>§¯½9Ä> €=Z\6½!>g½“|U>C ½?;>öI>ß°9½±F¾-ˆ˜<*>@=DºU'b¾RŸX> •-¾H“¾DÔ°½´í!¾'È=Pj>a>>90…½!fO¾ôJ½$Ú=<)>a‹å½®X¼¼Å¢>hQ¶=j»=*¾k{>Ü¾(ã½¯ÎB¾Ü—÷½,m¾N>~0¾êHQ=™vQ<€	!½üo?¾‚<]>6yL>Õ’½Õ]
+>¬¾^ ª=
+/¾ûp>Å_>İœ>›â¾¼ŠÑ#>ú^*½ÿ8]¾*•» Ú”¼d(_¾ ¶J¾Sôš=»à½´">öo¾5ùÆ=Ì|=´aÿ=‹šƒ¼\qd<z Ó=f,>ĞZi¾o…½K¾Lõ ¾>ZT>7š)=14€¾Æ_=<”9¾Èáh¾3&¾'…C¾$ Ì=Ëy>‡×>»:±=…b`>LE¾u½ ¾Ö=>»?½h‚\>›`Ã=Á…»¼ƒUº½DŞG¾ğ°½i<,Ju¼ª­=µN¾ûTU¾ç†<;@„¾ÌŠn¾©ˆe;Íç½·]`¾¹÷4½X†@½Ko½âÔ ¾õky>¶vH¾•";½n¥=l%‡¾ê+>F²ÿ½eÜÑ=_Û½¶d·½xB>Şóü<Îñ=> Á„>fÿ¯¼co>ïG$>pU¾Q3õ½C¡ >6)>Yò­:°»n>q£ø½°Å—>ÛD3¾'Kl>{¹<`×*>8¶b¾Õ¼¾×„à½9¾ùX>X>=°ÉÛ=ín±½ú["¾ìÔ<¾7®h½¾gQ¾:>û
+ˆ¾Á¯½q¿:¾~€>¾(=D¹/¾‹N¼Qš³=/éÿ½ª‘f=s<$<F"Ñ=@®C=Ü¼Ì½â¿Ğ=](>-9¡¾b;o="cR¼:Æ¼…_í»Zù;¼/n·¼¹ ¾c¸÷= ~`¾;Ï½›Åu>¼ú>>=h.¾DF¾¢’½9½½ ¾Øš½¾B}¼v¾’ã>è7›<>ığ¼SwÙ½àúu;Éî¾'Ix½Wá¼Şj=Áæğ½ªº>¾°w¾":Â=‚_>µl¼C4>¯¡;å]š½lp5>°P¢=@ĞÓ=–G>Z8`>ék¾ÿ+¾"¢>€ĞM=¬˜C>zZc>çP3>Ç: =<ú½<".>ƒÈ-¾^2ş=lB¾:Ö¯=w½—=Äì¾@’7>YWF½`İ|¾X¾ò˜’½à×#>P€Ô:8õ_½R~%¾8§‹>u‡*:í#>]Äê=u¸}>—5}½Í.K¾Vß½V >(f½à	Q½¢ªS¾pR¾S-)>t­= '‰;m›<(.¾èÁK>¦ÀÁ=4½&û½83¾ød$>·²ß=\‹+>lÀ=Ù‰.=•ÍJ>}Ä[>«‡¾Pr=#L>ô<©¼#Œ>7¤½MÂ=h$)>'Á‘¾æB@>a•b=ı>Œ>+†V¾#<"¾'= ê¾s‚f¾xrÙ½ØeÏ¼ÎqS>Á”;¸=Ñi ¾İ>•½ë:*<å-A¾$Dp>+'`¾/°ç¼½	"¾Ò>/>ÿ"¾à‚‡=“|L>uí1¾(	Š¼dg=®r¸;¯©¹¼)e½E§P¾’4é=¸†F¾pöd>©B	>V™>>º¨P=]|'½Ë¡¼½w•ƒ¾?'¾çĞ=Ce5>`j¼Øˆ¾rù[>ë¾>#l‚>‘GW¾Û×
+¾6U=¾a>SN>V“˜=æú=<õºƒ<_¾ßù7¾oa½üf„½i¯~>‚:ç¼•7B¾¼8=å6Ô¼ğÙŒ¾øÂ'>ø¾<o>`&í½Iä>@Â¾0l!¾ô¥<â£F¾E‚½@p@>“áĞ=Yr">(åğ=°ü>šÂ>¶ı½á;}>Àı“¾´$¦½¤£=;æ>=UÀ>c™»½¬=•½,’=5¦…>ŸP‹½ø¥=Qš>à_ç=Ì¾Ø‘]=±ÊÄ¼–->ğ8j>ƒ
+$½ÑÇ‚¾Ã*½O@È=.ES¾Œ¢½÷ÿ<„Ïˆ¼LË½Õ³<ÄDT=ñL¾à`¤=
+Ã=«W7¾g?î½ò(O>çc.»j²…½ß#i¾Š¦;»oÍu>`åR>~ñ½bÁ§=`În=&É­½Ä,Ë=Ni½ŠÛ½EåV>6ëä< á£½“>¸Œi¾µÆ¹½Yr
+»ÊsQ=½U>ñâ“½D»¾>? »v½‹½æŞ¾9á<<=Øõ·»¡p~<så{¼âı9¾û!¾âq=­·$>äW;wën¾‹g<Ò'O=„¾R=ÿ&‡½ò… =j¨=nè¾¾å°=rçy>y‡½Ük¾ÄÚC>Úı[=/X¾êØ•>Q;+Êp¾Óbª=50N>*}³½o¯$¾	0‡>1¼që>ÂÄ;¾ë[ ¾m)¾ş
+˜¾xø‚=p]Ğ=\êm½3ÂZ½¬ª'¾ÿG[>Šˆ™==ı¾Šÿ½1€ÿ½qâÎ¼åN®½¨6ç½‡¢½9ô'>³a€½¨=á¦>Ø
+,¾^>ô(¾¬ïZ>y}é=¡ã6>.ÿµ½QU¾|ı->U®¾$Ø¦½¿v¼ó­0>ÁŠ>ş•&½å´¾°é»=°¸Z½óI;>—§=WT—>Ã>¦>2 w>oòè½@#ï=mİƒ>q¾LA½¡V)>ÁN{½·×¾(v>?Sè=*÷½<‰4=	»)>b×¼<]]¹=t*{½:0›=c©Ò½+¤=´·„¾è€¾1}Ç=ÆÁ_¾Ü•=??=ÏíŠ¼Ô%Ò½ÜRs¾#k¾ÿQŞ½¥S¾‡"Æ½th‘½qõ<>Gú“=\ >x1>uÇp¾¸ÜE>ëÁ¼="Ê½>·ö)¾^«8>Ú">T‡>»>İ¾ì¡¾’Qì=ù“¼[z9¾¬ìL¼ö¯¾Úë¾¶…&¾âE“>¤4=;sĞ½	·Ã½ü„>‚4>_>UŒŒ¼~I+=X,€>µƒd¾!¾ä¡¾çŒU½U€<#Æø=†ÒB¾†j>Q¬ç¼™ªˆ=Ÿî½·D>ĞŸ=F“i< =˜¼+2%>%W¾(‹ñ=ı×¾§¦è½Û•>Çb¾ÃÀë=:¬5¾Ué„¾¬íğ=f>ÿ¿
+½ws¾ü<â/<>B|"¾>iÄ¼L¨=ø5»¼uZ¾‡¾ú:cÕ»ç›õ=¿ş>Îè>”S½_0ô½'lÈ=¢.>
+åÛ½:\d>Í.Ï=]u>¾Ek¼®X9½;T>z”1=_µ8¾XÿY¾÷$>”M¾¹á>Š<È½m‰¾_L>}b>$>ú ><á=Í’“¾ÜC<†‘=çN±½0 ê¼ÍÌŒ>[pN¾ì§=à:¨½ãkã¼9"¾^—=«ìk<ég€¾ö\»&£–=¤pU>İ¸½…R¬=ø g>Õ˜@¾$¯…½b">8tŞ<°yB>ÒÅ>8ÿ½Ø¡¾®¯½b‚J>ç]P>aœo»ùu.> ä8¼ÆÃ~¼n\=`\>=Ê>«á¾YJ¾É0_¾ã’Ç¼œgx=aÒE¾¤†9¾‰U½®>€ˆW½üUŒ¼½Q>"jõ=ÀñŒ=9¦ø<w/>–È > @w¾Œ„>SïU¾;Ô¤¾%ú=_0$>Å±+¼·w=E,=`FÂ½"c1¾??=„:î¼ÿÛÍ½;à!=²§}¾óÑ^>'lo»XC7½ûy½­÷U¾ÖÏò½§[>Ü:½r{a>ÄÄD>®%½­>ş|E>¤àg>ÖÀX>B#½½¼B=Ê[©»ƒ Ğ¼]‘¾ì
+¾‘|½ã <¼Á^È=,Îí=ëæÇ½ÑÊt¾ê:S>,pG>cT¾—ƒ½•§†=ÓƒL>'t¾yê2¾Ú;¾"Ö‚>äí¼íE»<Q2
+>:n¾‰¥ã<É¾Ï¤i¾ÍŒÓ¼ÎÈ¬»M¹½Ô°ô=)89>ñµƒ=Y
+Å=8è…½4ò»@6½ú!¾Ú‚¨¼¿ƒI¾ÑùG¾Å
+2>¢D>ÚÄ½HéD¾¬¾ë•¾¹56¾ï¼ó=ü³ñº%Ú®¼P§*¾«Wş¼\İ½(`¾0ÿî=®3½½2>_ùd>F;¾’É½ü}Í½[¹ß=†­Œ½Õª/¾ËÒ†½­˜½¦÷=qÚ¾ûP)>&·‰¾šò/½şxà½(p´=İçh>ØÒ%¾]Ğ—=Òïl½Yı¼$B¤=jæ¾n	Œ½¶¯+>©O¾=§mƒ½F¥	>?¨½'ÿ0½í+?>Ç…á<ïD¾pÎ>Z‘2¾İ¢(¼Ú{.=zvº=íş>}§ì»)…>s¤.¾Øğ"=·œ)=Ty€½3Ó8>y
+š=Ë6>j~>˜*c=Ëoá=£d¨=WS:m'=¾©=÷ë¾eÛ'=Ü÷½wÿ½8t¾dôT>ÔÃÅ=k%©=†>¬½=òN<êW‰<®UT>¯ =YK¿<øXÓ½{X¾f?B¾R>v%a½V¡¾ ½m»]¾0>w-j»œ¬<d3ù=ï_]>0S¾§ZÊ=\¤¾XN½/·„¾¨Â½‘ªÔ;\‰"½c	>¦u>b†o½SÄ‚>½Pã½ng>TQ>×À¾PŒ_=¤Î¶¼€‘½˜#Ö<6K¾@kL>^…¥¾4~#>ß¼İ‚>4¾lµ†½v0=©/¾ùO>9Øp½#v$½àÉr>K@½.ì>mµ_> ¿J>××¾¯E¾ÄM=`À;ÅØ•½š1¾“oÆ=Iä¾¹è2¾Ôl=/^Œ<\HL¾eá×=(ó<Ğ‚=@Î¼ˆ¾lÊ>¼€.>oA¯½‰>Ã÷>5”<X*»;@†>Ç¸/¾ˆDÚ½$ÏZ>²Ô½'Zˆ>«™<™uß¼ _¾Ù!9;4=ƒ&œ¾Yã!=!Y¾ÕjŠ½çøœ=”_Ë½«‡=C>x¢½5?ˆ=k¾øa= v¥½ ¾é=äãˆ¾F³b<‡ZÔ<{è¼¶Ä=ñæ°½ck>BË”¾Ê»½">'¦€¾JWm<¹L8½O>T™Ñ½ªÉ	>VĞ>\>*;Û´ =H ï=_ @¾XÛS>¹·†¼q1>gF§¾xî¾‹ë<	ò>Sv»º‡4>FÎ,>k™ï¼½bı=Y=Ôîæ=`¶=ÀÓe>Cä.¾–dY>‚ÍR¾»\K=¬Ş†½ı\5½­÷½'…<àÿq>Â0Ú¼z	>ØõG½»É½!¼>Ì±¾*E¾ñwP=‘óÅ½h.¾ù¼¥½ñ±½Ñ;ø»–U¾Uï¼DX§½D!_¼ä½Aã™¼š‚=Ošë½;¾=Ø×½÷¾Lf‘=ğ ½àÌ½ßüj½.Ë=µ¿=zıC¾+‹¡½9Ñ½¿²h¾z,Š¾ï4¾:ç¾!E:¾œ.¾:n>»W=vÛ=>ŞU½sN8½ &İ¼kL\>ÆÎ.¾>ÒL>E¼7—½Iq½H‹=Öˆ¾à·ä½Y&¾p¶¬=‚>c<i`~>3îH¾ï!¾/d^¾
+:T>Bpa¾äP=W^¼=xE¾¯°}½f¬|½ŞZ<°!>ı}¾S'>u¾¬J>”Ã½¸šZ>u»>mÇ×<©Š=‡½Wzc¾[ï»TÉ’=fC$>Tì¹½³<ì½à¢5=À‚j½î%ã<’3=;§¾½Å«˜>•®n¾ù,×¼Yõ™½M]>ÊÙK=†eP¾Ùè@¾6Y9½kµu¾`ò>FsO=‰¹½j»}=6 =.PŠ=<sº;R›å¼To=³Ğ=•eu¾†äƒ½IZ>?­½¬-¾·>ºS=<§<Yé¼=&’¾±µk=ùø–=-ó½Ù@¾l>Wy>Q>(½¶ä;óX„>İ3>2¤½Î6
+¾%>û¾Ğ^é=K-6<É§ƒ¾‰ƒı½•Å£½í¹3».,ö=0'>ğ¢¾EØê<5Şâ½H‘Ë½°©>Õ¼½·İ=€¿‹½p¾p>½o§¾ju>™¶<÷\r¾¸Ö&>‚}>\†Ä½)ê‚¾œÒt¾BË½ûî·½íÎ½;Xµ½Ÿ†¾æJ¾:á2>OèI>äèª;é@¾Ëë¨=Ï`c>$Ó…=:z·½úU>o|U>Ï>±½ĞïI½4
+=®#½2¹=	
+²½¶¾ğZ]>è>Á½í%½Àfô½.}a>|ğ˜½È}U¾É¼°å¾Ôaø¼jˆ„>Ã9¼=eş–>Öçá½…ƒ>¦Pü½ÖĞ">84¾ÃŸ¼¹Ğ>@V~¾d%¾Å™§=çûÚ=Š Ğ½w|¡:ÿöO¾b=7=ë>³ö€<sO…>†D=vB¾ÑÖ™=ÛË·½<ÃË½·›Ï½?8>·p„½ş:û<l¼ ¾
+2f½»ƒ>@I>àÚ§½A‹>Qï ¾Ş½<ÂÉ
+>²È >Ñ^A=)êö¼Ø¹:½ÄMs½iaA¾-Î>\EU>?=ß½òâ=aŠ¾%ğW¾Ûö2¾GÛ½³Àg>ƒb>€Ü=ë(¨=ÁJ™ºÓ©¼5„0>è>ÃIP½ÑH>-Ò­½7áO¾j|¾ÜT-=Ä=>¨¾®ß½"äë½2Ê;ï!Ö½c(>öj>‹õU¾'3=®ãd¾&¶W=|Æ*¾~r>øuÃ=ÚJ>
+z¾•ï>\ù¾è«‚>ò7>K¾?œs>—”
+¾ò[*>¬nŒ=„´8>îÅ‰½:¾ímd¾-=A¾Qƒ=¾
+4¾û·¾½¾”—>±û>İŒ´=ŞB½ÏÎÿ¼TŠ¾-¹¾ ä5½¶ÂÇ½;tÊ=pèÚ=áí=­‹<„vA¾UØ½cûã½“=8ÿ¾s	¾a[½ó3¾HN)½†¯[¾–S>Àf%>1½Z>)rÀ=—&>·#Ù=%‡½ s=AøŸ>B¾*¶k=†qÉ=¢í8¾ÔÙ²½kà=`Œe> 8D¾Àğ >¤ı=¬“>‹µ€=¨¬<ÈZ¾|­N>c>çÍR> ZÈ½PL¾©=·=¸>S
+¾ÒßÚ=à•+>‘–¢=5¾áìv>"8-½æYv=I´+>ø‹÷½úü‰¾(ÇÀ=?	€¾±½U#">f=Û½˜m¡:K/S¾ñå<	6H½ôìH¾L	>ÁÛo=Ìi>QÂ> =bèƒ½%³S¾qÂp¾I=¿‚C>‘M¾z8…=Û<5>÷;­¼×è[>Á'¾ÛÓ2>Ù˜<ÂŠî<ék=-š1>¾MD&¾U!ì=vä°¼p'¡½€™½l Ä=]9Z¾´ÉW½7s¾½³Í§=íªA=¸…5¾ßj>§ì9>®æW>ò(Š½À½¸=™H8¾E¦µ={4½¤r’=†Á@½ÖŸi½›çŠ¾•+>Fº¸=ÌJ>=hu¾¬ü5½^½C~Œ=—£-¾µõı»ôŒ]¾‡rV½ÇÁ7¾Ï¬)>äÇ³=°ål¾êï>ã }=ü¾ÎcR=æ‹‡½Tş9=@%>Û<+½Ê	¤=WR½«Å~½<=Œ‰½½½Ïª¼Ï=‚Ã<
+	Ÿ¼­°Ã½‰M÷½Á]S¾ZÚ<ğƒV>ÚÑ)¾/¨=8€`>ù#S½£Ó€>‡è=°t¾<TÃ£½¬0<ÎÚ,¾#'=‹2¾ø¸=\j>|Š²¾;¡»SL!>Ucß½³«4> Ô½ûKQ¾¸úf>¶]R¾xââ<@¼>~[)>DéA¾5²—½±èm>yÏÅ¼j‡6½KJ¾]—¼†’ü<_ÄE> c>0Ó!>õàù=1¨Ÿ¾…9½>áÄ½¨Ã²½uqŞ½*Ô@BISiamese_ResidualMLP_1/shared_encoder_1/enc_skip_0_1/Cast/ReadVariableOp:0J€’†>Vòş½íL½‹K¾×Y½ÍO¾>€(à½((»İ|V¾ì7w¾
+¾|ê–=Ë,×¼Ó&´>­>½í¼|½Ú1;+C ½àí@<ë4Ø½ >œÔ½íí¾1¾G;>——=¦îT<Õ6U>Ş@:¾i‹[>ñ”Ÿ>”‡¡¾»m,>”G¬>\JŠ>â>àË&<`!½ï'<¾–›&½ûáÂ>-¨¾öC„¾í‹é=§á˜½¿‹à» uY>4h>!—>:€¾@
+¦½HtÂ½>“9Q¾¿¾â<>¹ G¾OØ>»B!–<ôö”>ã!û¼‰o’½”!¾bÖN¾FøÚ½©i¾€;=Àg;>“ıZ½_ç<1¼×½t×®½†¹’¾{ë½»Ól>ì'½Ğ/½GÀ>/³>T˜F=QX =5µ4½tF¾R>Ôê>ä•¿½B3¾+K;¾©¼#ê¾—_Z½–Jƒ½6Åv¾qoj¼uºH¾u¢&¾Üì=g g>?µÃ½,‚4>/¾#€¾ù.è½Uˆ>òû`½ØF:¾S„½`Ëô½íñ½òj(¾MI>–½¶½1yc¾_Ï½s0<>ÌÈ=Cí=­Ò4¾S@´½UQ¾És­½K/>,_e>í=8L½Şf2>™ö>qüŸ½˜ë«¾X«S=$ãl>¨FS>¦`’>°L~>¸©W>aˆ½[¡_¾YmÊ=†JÎ=+Ä½ÀßY>:Û¼o©=º>¾’>By=3ü>*¥—½ãù÷=3>—‰½¼¾<¾ÓTB½Ì¾€FŞ½S…¾ L´=<»©½Çš„>õŠÄ½ã•Ì¼–u<>ÎLø=ø[<”º7<Ğùô=£Ä½˜pf>U£iº=³Îá="“¾èv°=E! ¾ûä>\ÿi>‡—ü½‘Rí=U>[øE>yŒ#¾©‹¾vÅœ½5¤R>î v>öG¾XV‰>gƒZ>é‰“>;’&½ç ¾L å½v¾qñ=¹¹C¾V=…l™½íVM¾ƒ§=>>¥w=a><Íjø½¢M2>}°N¾L5¦=Š‹k:÷îo>€W ½¸Ì'¾°b;Ã¿½*œ½e&¾¸W>±¾šAû½×uĞ½"j×½T(
+½mñ¼jnl>È (=l#‚>-I¾°ğ>>ÉÎ¾†>ƒxj=»\0>ğÒ»uå=¹G=ØTj¾…¨¾[>ãÈ=êóê½şó]>ô\4>gET½8>N.=—r½¨Şu>Õv½$>zCğ=«Ö»´">„ëù= A>¾¹R¾)~p¾pRE¾´Ü½n°±½$ş¥½Ş ;e¾‘Ç=»GÂ½øê<”Û%¾Â–´½Ár4>½²é½ V>ƒ¬y¾–b“¾ıç<é×m¾®Úä¼¾>`Il¾E¸½‹Š>¹H+¾<0ğ=g•½ë%=Ê¿½@û@>ûÓq¼87=ub¾°ˆ>£¡`>ì…>”Î½åG–½•æ<ñ>•ÛH¾Î¥x¾w >/ù²>btŠ=ªX¾É½E>€‚>eâ½Íu=x]O>¥\=M#A½#^P>fST¾8©„¾jòÕ<9,>¬Ó='<=g'í;¡‡>Ê<#¾ o…>ADÖ»Y¿6>Îh2½cyñ=	Fe>kä<{íõ½7‹>a'…=;œ¾EVÑ=ı•¾–h»=ˆÎË<môq¾œ>Ç5K>íŠ¾k¼=IÚ½¥0j¾o_Ø½†è½“Ğ¼–¾ë,C>‘æC¾UÁ"¾œ—¾m‰ë=P—h¾[h>ON¥>tš"½Âş½mà‹<öT;½ -=ê[=ØZ.¾jÚ½?='e/=ñU¼>MÌ8>ŞéÜ<…¬ñ¼3Ó+>†¤Õ=·¾€]T=ş*>‘¾æp¾š…t='=Ÿ=5ï«½(jÃ½W\¦>õÀR=UÛ½áÈ½»±äC>ôd>¾&ú¼”‘¾§*…¾Ôå7=–ù#>ıŒ=GqN>˜kÈ¼ßYu¾:¾‚¾Tiî½
+8Š¼ˆu¤>	}"¾P¼=¾
+¬!½
+ú<¾{?€<ú˜#>©¾¬ô,>ÏMº>÷OÓ½ÈŞŒ=…K}>Ç×i¾“sí=U~¾i1]¾8¹O¾}‚¾A]F>)Ua<X‡U>®9¾Ş;>Áê¾¨`€>!ª¾Æº½h’6¾Ñë¤½µ¦‘¾á&¾!µ¾<Ác>­:ß½!ñ®>z¾ÖÍ½7“½‰[„>Êj¤½y=
+Ş|>Hé>m!D>ÅÏU¾œ/½%?j¾gü‰¾Óói>ú+X>ß§É=ø<¦Î_½Æå=¶ñ=Şó¼Óó>!f¾Æg§½†íV¾º÷
+=«¾r{¾Ü(¤¾ó3
+¾IRe¾ÒÏ¾¼àŒ¼`)¾Yh,>ÙÓ…>P3s¾š“½<‡>ŞT½Y>#"q½ lZ>·v™>#J&>Ü#•=ÊRN½4„î½ıl‘¾§N‡½g¼mdd>×É=ãR±=«Ò½¤hİ½ŒÏc>g;ˆ¼‚fD>MB€=•Z>‡ïB¾Ñ‘ï½”Y<áÛ‡¾à4?¾ E¼>oÛ¾ZÈU>Xe¦¾S™D¾á[ˆ½PL}=i=>>Ø¨á½‹½hŠ?¾šûL=V|f=Uˆ¾½k>*?¾ê:å½!¸à½M¶M¾2Ø.>ßû=p<¾<—,¾^­•¾8^œ=¸ÿŒ¾Æw‰>ıÛ4>ÎÌ¸¼ÄR=(`¾œøª=µuq¾¦½çã™¾ü‚[=£h>,:½'>8çW>x{¼m_ù½Å¥>àd >2Gk¾òU–>³>»¢%=,‡÷½ÍsS¾ö_P¾73>&‚¾ç¡f>?N	=i©3>K[< |=i‚>,ëI>^•	<$çK>Ü×;ğ¾ôÀX¾Áy=®L¾Nè.¾¶éâ<Óáw¾+b=_c¾V“½wD=yIQ¾Ğª@>2wŒ¾gN>>ëC˜><ë¾vV¾fŸó½Òà<#yÉ<SŠq=‰¹Â½‰Õ¾¯y§ºxìÔ½»;>®ch>ù³ğ=‡I$½—¢>é˜~=80<¾!jˆ¾<h>>1Š–¾@|>QU(>½/"¤¾áZ¾‰…¾÷»Q½œ¾]¡>¢Ó>ÄÌ;.MF=8ãa¾i "¾ÀS¾GÈ=RRT¾½²½â"@¾}kÍ½TV>.	\>»1¾„<(©…¾—>k, ¼P÷š¾»şï½/¡\=`”ü½Œ³l½„7>ÓÏï½6ôq¾Áa>EZÅ½<e	>à£ò½Ò?> q>»Ä½ ¶Q>Ôü•>Ou<½âR>Øk>Ğ¸h½§/<¯`>ªŸ=A> íÁ½Ó×ª½Šé=±y1>@¢=M¬'>‰G>¿O{>ø>x)W;gG°=3¢<Ôr»†Î¾º1¤B¾<(¾ƒ,>Lƒ?>¾v²:¾æ™ >‹p¾^w=Õo½¿Xš½—>*„Z¾Z&{¾9
+S=64×=O—¾‡ÿĞ½»Ó="„>«­	¾ı£=uj>„©6>vşF¾î§H>t¬$¾.Êç»¯+¾32¾=¤= ¾…{T>O€Z>š*¾½¡`=ş¾ÉY0¾'Jd¾Y¦x>B>ÑµÄ=Ha>T8R>ÉÛ½œÎ§=Ï#¾Æú½ûãÿ¼u*>>™½ ’L¾¼ì<p¤‹>µh=Ufª½ïä‚>á/€>X…=ò=ï±ù½ùq£>’X>vo½:y½š,“¾ˆ €½I2¾Ö‘½°Ò¨>J¥>‚æß½Ôê¤=4“t=4<¾l£>Bñ*>šÁ9>³X„½Lı8>}›ø½¢‘b>Íê¾¨Öö¼Æ*A¾]6F=(ÃÑ<êc>¥Yu¾ìŸ¾Ë2>t¡=}Ú(>)Q<ƒÏ½«Áò½*l>=H‰>Ú{Ô»}g>P+¼…*ğ½ÌÈ¥½ÕOQ;á¯Z>ëÏ/>hP;½CV>+‘\>ğ†¾Â«š>é~ˆ>T“<î-8>gÕü<õ’¾ËÓ=çF¾0¿¾°[>øVâ½F§+¾ ¾ÜaÆ½“s¾lR¼jg}>8 „>Ş'™¼âÚ/>KÀ&>-®Q>jº–½I•î<Fnù½
+éß<ÕN§=y£.¾o>ãÖe>.Ü¾?Ó¼Ë«¿½ÒO£½šqC¾~`æ½ v÷¼ã,;>ä½ÆB>Ó»=ğnï=£>)>ƒ2¹=bEí="<0F= €Ñ=İ”<…¾°?>Hı¸kª=¨ÓJ¾½µ¾<ü^~>ÄØV=0a½ş6>Õ:¬<B4œ¾äïH>¨Xˆ½-Wê½ŸJ>¤˜“;Ëy ¼ˆ=‘$U¾.0¾#›õ=¡
+^>¡‚>x=->§üV¾Ìët=²¤O;6¡	½*²ñ½¿Æè½@˜n>¥r³=º}B>Š=‹'>Hóì=­ó†>ô®—=	\©½¿b¼t’}=¡]½Ã›>Æ¯> *¾ƒÿ<#KW¾•ˆ>8Y§=88º=ÀÇ{½Ï1v=c“¼àn§>tV½¾Ú)L=H¾ç=\e=T»½š…¾İ¿=j4ı=Š]ı½£ZB¾&À÷½æ}<¾ün>¥ì&½ã>±–½."ƒ>Vl>>W«Ú<i‘¾šîÆ¼*Ò   BGSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/Cast/ReadVariableOp:0J€ <m> “8½â>§'¾¼»ÿ»¬„Œ>:‘f>(><¢¾ì¤ç¼Xó±=üõ=z£=¥6¾º,<Ô¾Ö"‰=f>¾9ğ=>><X½E^ =0TÁ=çR€<5	 =K¹!<m¾ĞĞ‚=aJ6¾¶€ş=)¾½°K\¾sì<>êğ’=µIò½–9—>R¾B>¨PĞº>°X=¹Hø=éX…>÷
+¾#rI¾öU³½í4¹=f+>ÒB$>|Ù"¼Ìÿ›¼¨!4¾•¼4¾ÃO>fÜá¼›JN¾¢?<¼±‰½ÑW>§Öz=È¢"½Ë„¾j€>ÕF<¾œ½)c>#T§¼Ş&¶<¯È=h†i=gK.¾ÿÿ‹¼Æ:1¾<ĞP>|gj>Rçì½N+¾ˆ¯	<ù<>N€¾d¾7Æm>5X>Î×¾…¹°=8ÃÇ½°²0>®Ùi>—k>ÅX¼Gñ>½bı¾\ò½,Ã¾Iò<³ªT=i<úO¾ºC>¬SC¼¼`?>¢0s=³Ö>2‹¾™¹>Á¤×ºóå½œÇâ=×¯=+º>½S’Á½6®d>Y’d>LÖõ½§W>Üé†=É*7¾@/0>¼†>3x,¾eÚ >Û~ø½~¬7<´>e9¾`„b¾}Ø¾25½2k»Ñ€Ö=m8V¼Ó¼‘=œºç=¶#½±>B,¢¼µ%¾è˜s½½¥¾t³o½®Hâ=²,#¾Šâ½ÚÄ½Yq>1&¾Ç“¼½¿Ë='´û½àÓ¶½ûùw½Ò¨S>§É(>mÚˆ=¡!}=^'7>ÉÌŸ½û¨>9Øı½Á=­a¼{*>>êN½ëİ½”À0¾]<¾éü–½+ä< ¤H½‡c>ˆ©ò<#>£=]øL¾=Z¸=Å–]>æÎ¼5´ä=½	¾¨¾#P0¾|Wi½âÊ½3
+ <İ.¾¢15>y²0>’¬>ÉCf¾çàG>âF0>ÄÑ½ÜÂm>ƒç=tZ„¾±^Š½]ÖŒ>V…œ¾^µ>¡
+¾;ÿ]¾	½!fZ¾t't¾,r,¾‘L2¾‚ æ½Ğ :>ùª¾É=£>o¾rŒš=-yç½r.Æ½ş$¯=2¾¦L¾³=dïv¾ÖË3=£<>TI˜¼˜*e½‚è¾(é¦½Ğ³>Äé¢=±>Õ½x­¾*ÕS¾/Ö:%Ø›½|©#>i²ö½A
+"½ƒP>œš=aì8>AL¾VÆ=¹L>ö½êü,¾NŠ=Y<¾f°Ğ½Àš—½ÕÒO>‚¡J<„'¾Óó!>€3Ò=÷x=^•,¾6*®½³–¾¡½Ü½0ï¾yiÄ=Pò–=-á¾”¼„=Ú/¾kŸ<X]>ÚÛ=‚ìÖ½¯]ƒ¼|¤µ½¯Û5¾\¾˜&v>òq>­´½V½‘•'½"l‚¾—‚.¼ËÈF=Eù½qÑı=ñvö½‰f¾®¢>L*§<ÇY¾†%¼Pc¾èl¾å$=Õ"Ê;rıt¾dv(>R^ë<‡­"¾;_¾±T¾¶…½GÛ¼Ó	¾¡”<)•T>Öøm¼æ¼W¾1;2¼d.ò=/9¾5†K=‹U!¾Ñ½©öß¼¶Ò—=l©<¾»
+¢<7¦·½êD½½r=™5’½„jé=‚Œ¿½ÖŸğ½((c>ñ3‚>î™¾J-è½“j¿<äŸ:¾L²¾KïQ>Î^>27ğ½ˆ¤B½ôıò<’{½M°ş=ËÔV>U,O½Øˆz¾5½›¤=[àK¾Ç½Œ½	E½lÚÈ½ê‰½¤÷=0T%>Ş(@>Œ¾ä+ı¼:êï=T¢=sbŠ¾o¥7>İĞ<÷à=0æ;`.½‡Ü<=}ø™½`Ê<<¢'¾0Ì\¾dÒÌ;ËÉà¼+–±½ºDF>~ŸªºÍVœ¼fó=â—I>MÍ®<6c¾¡ê+>Vš<Px>=˜‹V½şkŒ<¦º]Ù½íúÁ=75ş¼õ§=+§½•œ½^ÙJ>YÜ=(×½ÿå>^²;rJ>©±Û¼¸f€½=l½6œ”½ß"½QÈ¾<ş­ù½âs==îès>ÏÈ°=ÿ*^ºV<>}‹¾·µG=•>´°	¾t»0>>´=ù>"¶!=Fáã=ğ::£Î½‰ƒ!¾¤M>tñô=Ãm>µ1>y»>_DÁ½Úúˆ>/Õ½Çğº=¨¾ªËê=:&½y¾ş„á<V h=¤¼>Ë¾Åg>_âî=.aâ½X‰Ì=å£=l`-½3å½î]O¾ê¾ş­¾³>åÍ=v`Œ½me>.õã»è}¾é_ø½!>%1¾Y¾®Ér<>Àa¾1 >DV½}c>¾¦>ª«ƒ:¹âª½=<¾õ’l¾²¼¾¬¾}ËŸ<Ğ^¾ÛÀ;im>t¨<–^>µ–¼» >î2‡¾>ÙC½`gJ¾"­F>u -½:&>Q™•ºHà=Nõõ¼i½WÆ¾b!½æ=Ç"ç½7Z½¡>?Û…=:§½is½HÈÚ=G!¨½]Çæ½Hœ=#m½qÊ4>½ğ½¢#Ÿ½Ò¯¾n°°»µ*0>×ë=B`¾=³·>•ÿ=˜ğ<E`¼=bOÖ=ÿ±ø=FÁ+¾;û~>Ñ>4%B>¡@<¾Eš=}.X¾Z=¾È
+¾)¨ƒ>hYP>óB>w¥>÷›B>‚ÃÎ½L¡¾?Xõ½r5:¾ƒ¯‰=0$¾œ>9tã=Aº>>§o<>AP>)ƒ¾©VY½ğ¶€¾W¾w±ü=×.w>¢o.>'¾È®›9â°F>¶»‚½\À*¾7s&¾	ùß=MøÎ½¹¯œ<Êì‘½3åÌ½¤f¾¤t>4€ş=ÿµ(>Ùr³½(w¾?ó©=g·½hò$¾(¾¾Aî>\ñ=ÆC'¾œ`,>Ş†
+>ô½ŞL>3Ü=«¢Í=Y¡Â=¹R	=<¾Lø >Œ%Ğ½$9½sğÒ¼Â7¾çP–==ó{¾{q¾ÕË~>¿£=&W¾“/+¾À:3<'òõ½nõq=.9q>˜´9>»Î=½ ¾C 6¾ò‚)>Ja>>`&
+=16=œ$¾ôá=d†¾8˜á¼sq>[V½Ñq=v-d¾†‡—½€â!¾¨z>¯ ı=÷=Ûë½±\ˆ¾ÍÕŠ>è€<`ä¾=©¿½š˜µ=ˆ"=0O>…áO>¯l¾P¡y>0¦¾ Uõ=±¤>^:>ÒmR¼@¦–<†nÖ<ZC=YÖ½oF¾{
+¾ÚøC>;õX>Œ-è½GÄE>nÁ–<™ÑÍ½`Å›¼P^‹=k¬É=2¾u»<Ê()¾OÇX½$=¾Ñ[¿½éÃ6>Dp²=JÌN>bNÏ:È»½‘3¾Rı½èl>)]\;'Ö¾%|ö<E>*=£=Ùü~=ˆI>=N¾å=	Á>µ°½g>°NS>m1c¼äD4>úõµ½¾¥~>K-¹=ÏÁü¼´(½ŞÜB>?¾4R?=O»r¾Í,¾¬Ğ¼ùëP>ÂƒN½·]é½ˆT>R"¼½o j>ñ"&=4(>¢/$¾Çk¾7Ac>-?/=Û;3½3ê=®ê%¾+™ş¼°!M¾Ëï½Ú0¾l%¾gKİ=¸Ø>T6u¾ôM®=6¾“‹>!UB¾I~¼=YLY>Èc©¼±=Ó½“•Ì=VÄm>oØL>‘¹=_èz¾íß#¾”*Ö;«9J»Ñÿ.<ˆ²=›	¾È÷S¾…ï5=Ã±f>º ½v8Ç½P†>„–>¡÷{=›ºÅ½$SÉ=_Õ3>]p>°U¼çÛ¾|Cø;	cV¾ÂÖ'¾¤äE>³Øâ=¶Ûî¼ak¾ P>T ½¼œ¾ÂÎŒ½LkM>_—½‰cÉ=(¹¾s‚¾7Ì3¾Úa¾•NW¾7á½j;P¾zÛá=Ù;cº8àô=ÒtG>‚— º¯ùì½ùš">¿Bå½i“K>)ˆĞ<‡ı>ûË¾§·‰½•ùÂ=	í<Mù=š|9>EÜ¼…m0¾¬ìQ½è'@=`©É¼£-é=§‚¹=¢ëÃ½Ò,µ=M3>Ê½°9<=ª$L¾÷ä=G"-½°Y¥½µ`
+¾)6>U¦¼]£Ú=<dB¾\Ä=G>ã¹à½H ¾'ª€="ê½{Ù¾İğA>ÜÙ½ª
+Q¾Õş[>S8¾›7½â!½©¾?ã=¨ü>+®á=É½>­‹B¾+]4¾‚Kä=º–}¾ÿÏô<>E´»=ÖˆF=°òX=šğA>øaC=İ%Z¾J'‚¾â»p=Ş¨Y¾iÆ½EíŞ=.Ó&½ôÔ½jó>>Jm½å…>Öj½8_=¾Q†õ=²¾e©½NÑ+>ö½<Ü¨Ò=t.>xFe½ÎÏ>X9´½Ø<ÓÅ”=.p]>n³¼ ²”½5¥…¾íß/½§UŞ=Ñ=ÚšË¼I¦=EÃÖ½‘²½’w*¾ÿÃ–=…"¾GN†>Z\
+½	x<<³G¾ÓE¾r>)$=HÂî¼ªPH¾Šæd>=mK¾u{*>@¯u½V\¥½ñ·> T>%Q>¤¾S>Â(¾üÆ=$Â½59¾bV-¾ğ©=ƒ'§½1(½ª°î=Â„>úğc¾¤M=¦n¾jQ*¾­>ËUÑ=¨è=@j;À‡ô¼Am²=vV>'{W¾YX ¾ŞBÉ½·ı>ë£‰=<Ğá½İ„š>ıfO¾Ñ‘Ş½*1—½\âS¾SW=oÿè=şÅ„½ûæ(>iœ4½¹ÆF=	™<
+NX>Ñ*>DRG¾½b¾øá¾k->J#×¼¬Ôo>©º;¾'“ä=€¾uø>X,ï;¼¹O=³LJ¾EéaºVJ8>ú ¯¾¤åÄ<Ô$>ºT>Â¯½§‹¨<Ï^ë½ÛÊ²»ÿ>ÂàÜ<‹áZ½Q+:¾ˆh,½®ıƒ¾Á<(_½4ÙA¾ï»z>¯„ºd†0¾ùme¾é¥½ªœ¾Gˆ>\:²½5Èç¼ÿk¾§v®¼2 J=ˆÃX»1ƒ¾–nR¾¼¬E>áŞÁ<®:=§Ô¾ïŠi>H†Ğ½R‘ =&Ê½ĞXç=’êd>Ï=$‚$¾Æ×5>£«ä=£™¼Ü¸E>Óan¾´p½—›½!¿=Â\¡<s§)>XR~=·§ºDyW½±jK>!Â¢=a>>Jgu<Ü™p½J-N½ˆ%>2Š¾Ä6½"Hm¾Z_*>ßw‰>°}¾^A½âÃ¢=şÍƒ>Ó1<<&H¾‡,:=„‹ˆºÄ…>*Ó BJSiamese_ResidualMLP_1/shared_encoder_1/enc_proj_1/BiasAdd/ReadVariableOp:0J€µ.å= —=½²ÔÕ=p¶3=	¾‰«W<÷=vİ€½Ã=>¼ñÃ¼ÂJ°½hğ ¾LyÚ½SX=0=¹õ$½ˆt=‰>-;¾J5È<%E%>ÃNƒ=Ñ½ïIÂ=¿X½šù=-Z‹<.j¼~¸ß»f„Â<ìŸş½_‘¾½*Ê@BASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/sub:0J€‚³»¿òÊ³½Ì€m¾NG	¿ÊÍk¿ìĞ¿Í(À¿\Ìô½ÛˆE¾°lø¿DPG¾/p‰¾3#ê¿Š4®¾àA¾CŸì¾
+
+9¾Jˆ¾ Š¿mj¨¾YF}¾Üÿİ¾n*Ü¿Lè¦¾b*—¿@ª¾(Äd¾Òè¿+èå¿½Mã¾TŞ“¿ïIâ¿$^F¾kÖ¿ï]¾&|¿§´¿m¤W¾˜äÓ¿ÑúÏ¿uø>¾*ØÀ¿}EÁ¾Z/J¾I©í¿Ï´ ¿¶} ½bÅN¾İ'Œ¿–Ì¾ô_ö¿Ò­¾0§-¾˜]¿4ÑŸ½}Ò¿*@î½‹­¿Êò#¿³x~¾Şæ¿¡@¬¿ßÀ–¾d†È¾*Ê@BASiamese_ResidualMLP_1/shared_encoder_1/enc_bn_0_1/batchnorm/mul:0J€[AëÀ@ÀŸ¨@«3.@§b½?-H@†r—@0¥X@ÜRÁ@X“@fÜ¿@^¯³@¯“@]›Ì@Ø\'@ø@ÅÀ¥@°“@2ès@£Å„@ûÊ¯@a@eP3@´yO@\”Š@’®@©Í@0Zi@YÀÏ?¡tœ@"X@XG.AıŒ@í@F{e@Û@E@ÿ(@=È@N5@08@ğA@o¸@upA0Èñ@­‚@@Ï›@ì·Š@…ù³@Ç{Á@ J@°>@t†@l~a@°ØŒ@×t@øH@~€r@SC@²âÌ@¯§@-3@ÍN@pJ´@Yl€@*ƒ!B8Siamese_ResidualMLP_1/head_dense_1/Cast/ReadVariableOp:0JÀUáĞ½ŠÅş½ F>a
+>›+>#ùª>–²½†r•=Cå=fíÓ¼ïÕ=ã3x>—[/=ƒv>—S«=¼ş/½S¸o<Ph²¾š>Œˆ®¾¢ ½-Ï>}>^]¥¾¹­.>æé\¾Hã®½
+Êƒ>tˆ	¾'~)>ÚÒu½­¬ì½r¾s½	}¬<È¾®O>Ş>Æì/=‚H>‚F¤½ô‚¾<Ô3¾x¼-¼Üút>²É¾Áèê=Z>zÄR>.E-¾ÅO6>O|¾^Èæ½L:¾¤,½}Ph>hµ1>Øk`>,ôr½Šß<şBR¾2°½h‰¾>VÀ½3 â½Úª=›³•¾âÙï=¥m°=ÍÒ½m”(½&«¾eÃ>¾Wÿ½à’i>Ğ>bÌ¾€=’î_¾-0`=úDJ¾0H\>\šâ<û>S8T¾À-#½”±¾CŞ=.+<tçŸ¾šF½í˜‰>í_ä½Oüü=ññË;˜€¼
+Ô(¾I3Ôº‚m>ÈŸr>¥>€V>ÎTá=2ı.½Ûn>à/#>
+ã‘=/A•=’AÙ=¢´½KÌM<¢æ¾_¨¹<	Áz½œ S>^™ ¾æC’>:Õ©>‚é½Ò]¿=X„É¾Éò>i<{>éP=)NV>ÎR>ğÁ:>cµú=‡\¾Ó Œ>¢¤ß>bº?>÷±N>É‘‚>õ@>¸8„¾gëw¼05#>À>;\¶;ã¦[¾Ä£T<{u¾¹_¸«$—¾>!¾’R¾îŸ>—S‘=¬p¾´ê=²%!=zø‚¾‰V}>éÃé=.d/½	¥X½…Œ
+½rÖ>
+/=Ï
+w>c>[#F½PÙ=òs…>jû¾†z=†z>—<îÒ‡>Rë—¾^Ï->’Îç=VD>¥~½ÇÕp>™¿c½ßà/=şõ`=¹¼˜>Cœ¼l–¥¾\N½ŒSš>o >†ö2¾¡°;{O—>C¾e`¾{¦‘>—\z>‡·>
+˜<<ô‹>GÔ=‘£*¾µøN¾E&‡½gBŒ>aGû=A«/¾ú|}=áŠ)¾æÍ4>–k•¾ÄWš>*Zó=3o¹=Ò%C>Ïôš=óN%>ÿjT¾ âã=^Ú<¾pÓ=p÷®¾0–½YäÎ½q7ª¾¹>
+?ó¼•—½F]j¾n›¾&¶=‡Q>ô|¾Oáh½¨Í=¹y>v|½¥d„>×{(>95¾ÊV–½5‘P¾Tr>½‡/>¦„>ıE¾~˜"½¨ëİ=£">¹¤¾Di‡>’¢ó½ù¨%>ÆB>*á‡»‹b¾ù½¾
+‹>ì;Ï½óÚ6>“a=¾µ^¾-^®¼zÀg¾au¾e¥½5#H>öB>ü
+½Ë}¾å¯>Åãõ<‡Iì;5\¾sbš=ylí½µ½×<âO½2€Ÿ>A+;ë‹‚>H½£½„&\¾ß¥İ½6·=–†¿×ß=gº½
+4'¾8˜¡¾Ñ”‚¾!LR½¯à½şğ‚>)>*>™RÌ>q§Æ>Qó> €¾¾êé¾p¥6¾¯¼héƒ=„,Ù¾üJ¾~ú= .¾¼*²¾÷ 6½j¢È½Ç~">£V¾½Rñó¼IA-¾‡õ‡>¨)>¯ñ=ŞC‰¾”X9¾#¥;;¼|>ÙÊ=¾Ö{¨<õ–J>ßªb=q×s>Ñ{E<•A½ˆ†ª½jf>ı<Çrd>:f¢½e¢½‡²3=;¡‡¾^òo>×Ë^¾¤Ø>°·–¾V~„;÷¾[K}¾·H¾zB‰>tİ¾³¾k¬¾ÿJ½<Áfm>v!¬¾é)Ù¾ø`¹>Éì·¾À·¾ÏRó¾+T½aI¾‚#¾.3>¬Ö=ÙÇ^¾ø¦ğ=ïCm>±Ô€¾ú)œ>ÔÜ¾/<È>¹#U¾yf>»”³¼Ãì\>­ó½­8‹½E	<€9>q½Ióy>jÚÛ¼ï3=­â¸=G)ö½ÇÕ;Ş€è½Ô›:¾½G0¾¢7¾	ì”>öoL;ı˜¾g¯û<µ^¼ûH`¾xfu>¬|=u”>øÃ=O¤½{Á`>j6(=b»ı»›0¾Ş‘‘¼¦ı€=†>‹A£½ Ê¾[X·¾¢ßä½YÏ=5_*¼ix=:A½+ëD>]èW>R§>’x½vÿ±¾\„½Í¾óí×½'|¾fW¾¯šº½´.> ÈÔ½ŠÏ%==¨G>¦‹‰½ËĞ™¾ç'’>:ãl½Ñ–Ñ=J>–·‚=·¡á½cù;½Ş°K»mM¾½Ö'½A7P½¤›Î=¬-“½6¾¯Ÿa¾›Çf>Ë{¼E{Š½²+ï½Võ=Uá÷=P±€>>B>ÑÅ>¬ù*>}¬Ï½Òªp¾0Ş¾CÚˆ¾‰[¡¾tÆº>“öó=‰+­¾É´˜>ÔáY¾{¶¾¨¢A<ë›D¾¦¶_¾~¡¾s+¾™$>ag6=Şk‰=ê 0<B[¾=R>¤ØA½åÕf¾l>:Ì9|>vä$¾“>2¯c¼¬o=•&>’L=Ü¨2>úx,¾æé·=r:>¤`>¢¡$>9ŞÕ=à[>Q|»Âş=Q¸=s”\=”,>ñò´¾9¼j¾º³a<Z6m¾¤VŸ¾3a=]h>&¢>%ê€>I?¾Š7ƒ>i{:>ÇE=¾
+£¾3Y‘>AŸí½€¡¾"€T¿KB¿&B¿HÌ> äì>S½Ê>`~5?a5¿èiA>Á‰D¾úÔ9¾]?5l>=®áä>*ƒB;Siamese_ResidualMLP_1/head_dense_1/BiasAdd/ReadVariableOp:0J@--÷½‚2{¾$4=¾N¦9¾O°¾s"–>“šP>Xc¥½e¦>í¾8q=Æ('=|ğ½­¥‚=Ì·<ƒ>*FB<Siamese_ResidualMLP_1/fusion_1/cosine_similarity_1/add_1/y:0JwÌ+2R"converted from Siamese_ResidualMLPZ
+left
+
+	unk__42
+Z
+right
+
+	unk__43
+b)
+similarity_score
+
+	unk__44
+B
+ B
+
+ai.onnx.ml

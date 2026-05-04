@@ -31,7 +31,6 @@ Thumbs.db
 data/
 logs/
 checkpoints/
-saved_model/
 patch_nb_2.py
 
 # Exported ML Models in Backend
